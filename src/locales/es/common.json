@@ -46,9 +46,9 @@
     }
   },
   "social_media": {
-   "facebook": {
+    "facebook": {
       "name": "Facebook",
-      "url": "https://www.facebook.com/taqueritoslatam/",  
+      "url": "https://www.facebook.com/taqueritoslatam/",
       "alt": "Facebook de Taqueritos",
       "iconUrl": "https://snack.yummiespromociones.com/snacksyummies/facebook.svg"
     },
@@ -80,6 +80,16 @@
     "slider": [
       {
         "id": "slide1",
+        "desktop": "https://snack.yummiespromociones.com/SnacksyummiesAssets/concacaf.webp",
+        "mobile": "https://snack.yummiespromociones.com/SnacksyummiesAssets/concacaf-banner-mobile.webp",
+        "alt": "Taqueritos Concacaf",
+        "title": "",
+        "description": "",
+        "link": "",
+        "type": "banner"
+      },
+      {
+        "id": "slide2",
         "desktop": "https://snack.yummiespromociones.com/SnacksyummiesAssets/lavaslider.webp",
         "mobile": "https://snack.yummiespromociones.com/SnacksyummiesAssets/lavaslider.webp",
         "alt": "Taqueritos Lava",
@@ -96,7 +106,7 @@
         "product_cta_link": "/es/productos/taqueritos-lava"
       },
       {
-        "id": "slide2",
+        "id": "slide3",
         "desktop": "https://snack.yummiespromociones.com/SnacksyummiesAssets/Bufalo_Ranch_HOME.webp",
         "mobile": "https://snack.yummiespromociones.com/SnacksyummiesAssets/Bufalo_Ranch_HOME.webp",
         "alt": "Taqueritos",
@@ -245,27 +255,27 @@
       "title": " Taqueritos - Disfruta tus Taqueritos en todo momento",
       "description": "Si de intensidad hablamos, los populares Taqueritos tienen la mezcla de sabor ideal para hacer estallar tus sentidos."
     },
-    "newsletter":{
-      "placeholder":"tucorreo@email.com",
-      "buttonText":"Suscribirse"
+    "newsletter": {
+      "placeholder": "tucorreo@email.com",
+      "buttonText": "Suscribirse"
     },
-    "socialmedia":{
-      "title":"Síguenos",
-      "tagtitle":"en redes",
-      "description":"Síguenos en nuestras redes sociales - Taqueritos",
-      "newsletter":"Entérate de las noticias y promociones",
-      "instagramLinks":[
+    "socialmedia": {
+      "title": "Síguenos",
+      "tagtitle": "en redes",
+      "description": "Síguenos en nuestras redes sociales - Taqueritos",
+      "newsletter": "Entérate de las noticias y promociones",
+      "instagramLinks": [
         {
-          "url":"https://www.instagram.com/reel/DNT6raEoqzD/?igsh=MXJsdmh4YWxpMGZseA=="
+          "url": "https://www.instagram.com/reel/DNT6raEoqzD/?igsh=MXJsdmh4YWxpMGZseA=="
         },
         {
-          "url":"https://www.instagram.com/reel/DNL-gGZOW09/?igsh=MTY4eDVzazc5YTliaA=="
+          "url": "https://www.instagram.com/reel/DNL-gGZOW09/?igsh=MTY4eDVzazc5YTliaA=="
         },
         {
-          "url":"https://www.instagram.com/reel/DNHd_ltM-pc/?igsh=OWpnamQ4Y3FmN3Vz"
+          "url": "https://www.instagram.com/reel/DNHd_ltM-pc/?igsh=OWpnamQ4Y3FmN3Vz"
         },
         {
-          "url":"https://www.instagram.com/reel/DNEaatBuSfZ/?igsh=MTZuZjgzZnZ4dzg0dw=="
+          "url": "https://www.instagram.com/reel/DNEaatBuSfZ/?igsh=MTZuZjgzZnZ4dzg0dw=="
         }
       ]
     }
@@ -283,11 +293,11 @@
     "privacy_policy_text": "Política de Privacidad",
     "privacy_policy_url": "/es/politica-privacidad"
   },
-  "messagetop":[
+  "messagetop": [
     {
-      "id":"1",
-      "title":"😎 ¡Bienvenidos a Taqueritos! Si se te antoja un snack, estás en el lugar correcto 🎉",
-      "link":""
+      "id": "1",
+      "title": "😎 ¡Bienvenidos a Taqueritos! Si se te antoja un snack, estás en el lugar correcto 🎉",
+      "link": ""
     }
   ],
   "form_validation": {
