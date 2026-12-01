@@ -162,6 +162,11 @@
   ],
   "games": [
     {
+      "id": "dont-crash",
+      "name": "Don't Crash",
+      "href": "/games/dontcrash/index.html"
+    },
+    {
       "id": "neon-bricks",
       "name": "Neon Bricks",
       "href": "/games/neonbricks/index.html"
