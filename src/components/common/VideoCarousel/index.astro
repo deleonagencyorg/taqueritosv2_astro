@@ -11,7 +11,7 @@ interface SlideItem {
   subtitle?: string;
   description?: string;
   link?: string;
-  type?: 'product' | 'image' | 'video';
+  type?: 'product' | 'image' | 'video' | 'banner';
   geo?: string;
 
   // Campos opcionales para slides de producto, leídos desde el JSON
@@ -66,7 +66,7 @@ const isFirstSlideVideo = firstSlide.desktop?.toLowerCase().endsWith('.mp4') ||
           const slideType = slide.type || (hasVideoExtension ? 'video' : 'product');
           const isVideo = slideType === 'video';
           const isProduct = slideType === 'product';
-          const isSimpleImage = slideType === 'image';
+          const isSimpleImage = slideType === 'image' || slideType === 'banner';
           const slideId = `slide-${index}`;
           const dataTheme = slide.color_theme || 'red';
           const dataSize = (slide.product_hero || '').toLowerCase().includes('dragon') ? 'purple' : undefined;
