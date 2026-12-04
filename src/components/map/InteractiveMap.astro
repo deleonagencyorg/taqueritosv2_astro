@@ -2,22 +2,115 @@
 // src/components/map/InteractiveMap.astro
 export interface Props {
   title?: string;
+  lang?: 'es' | 'en' | string;
 }
 
-const { title } = Astro.props;
+const { title, lang = 'es' } = Astro.props;
 
 const paises = [
-  { nombre: 'Guatemala', coords: [14.6349, -90.5069] },
-  { nombre: 'Honduras', coords: [15.2, -86.2419] },
-  { nombre: 'El Salvador', coords: [13.7942, -88.8965] },
-  { nombre: 'Nicaragua', coords: [12.8654, -85.2072] },
-  { nombre: 'Costa Rica', coords: [9.7489, -83.7534] },
-  { nombre: 'República Dominicana', coords: [18.7357, -70.1627] }
+  {
+    id: 'gt',
+    nombre: 'Guatemala',
+    coords: [14.6349, -90.5069],
+    direction: 'left',
+    offset: [-16, 0],
+    accent: '#FDE820',
+    glow: 'rgba(253, 232, 32, 0.55)'
+  },
+  {
+    id: 'hn',
+    nombre: 'Honduras',
+    coords: [15.2, -86.2419],
+    direction: 'top',
+    offset: [0, -16],
+    accent: '#FF050B',
+    glow: 'rgba(255, 5, 11, 0.65)'
+  },
+  {
+    id: 'sv',
+    nombre: 'El Salvador',
+    coords: [13.7942, -88.8965],
+    direction: 'bottom',
+    offset: [0, 16],
+    accent: '#FD6600',
+    glow: 'rgba(253, 102, 0, 0.6)'
+  },
+  {
+    id: 'ni',
+    nombre: 'Nicaragua',
+    coords: [12.8654, -85.2072],
+    direction: 'right',
+    offset: [16, 0],
+    accent: '#10b981',
+    glow: 'rgba(16, 185, 129, 0.6)'
+  },
+  {
+    id: 'cr',
+    nombre: 'Costa Rica',
+    coords: [9.7489, -83.7534],
+    direction: 'bottom',
+    offset: [0, 16],
+    accent: '#FF4DFF',
+    glow: 'rgba(255, 77, 255, 0.6)'
+  },
+  {
+    id: 'do',
+    nombre: 'República Dominicana',
+    coords: [18.7357, -70.1627],
+    direction: 'bottom',
+    offset: [0, 16],
+    accent: '#0167F7',
+    glow: 'rgba(1, 103, 247, 0.65)'
+  }
 ];
+
+const routes = [
+  { from: [14.6349, -90.5069], to: [15.2, -86.2419], color: '#FDE820', curve: 1.1 },
+  { from: [14.6349, -90.5069], to: [13.7942, -88.8965], color: '#FD6600', curve: -0.7 },
+  { from: [13.7942, -88.8965], to: [15.2, -86.2419], color: '#FF050B', curve: 0.6 },
+  { from: [15.2, -86.2419], to: [12.8654, -85.2072], color: '#10b981', curve: 0.8 },
+  { from: [12.8654, -85.2072], to: [9.7489, -83.7534], color: '#FF4DFF', curve: 0.8 },
+  { from: [15.2, -86.2419], to: [18.7357, -70.1627], color: '#0167F7', curve: 2.8 }
+];
+
+const resetLabel = lang === 'en' ? 'All regions' : 'Vista general';
 ---
 
-<div class="map-wrapper">
-  <div id="interactive-map" class="w-full h-[500px] rounded-3xl overflow-hidden shadow-[0_20px_50px_rgba(0,0,0,0.7)]"></div>
+<div class="map-section space-y-4">
+  <div class="map-wrapper relative rounded-3xl overflow-hidden">
+    <div
+      id="interactive-map"
+      class="w-full h-[500px] md:h-[540px] rounded-3xl overflow-hidden"
+    ></div>
+
+    <div class="map-grid pointer-events-none absolute inset-0 rounded-3xl z-[410]"></div>
+
+    <div class="map-ambient-glow pointer-events-none absolute inset-0 rounded-3xl z-[420]"></div>
+
+    <div class="map-vignette pointer-events-none absolute inset-0 rounded-3xl z-[450]"></div>
+  </div>
+
+  <div class="flex flex-wrap items-center justify-center gap-2 pt-1" id="map-country-nav">
+    <button
+      type="button"
+      data-country-reset
+      class="map-chip map-chip-reset active"
+    >
+      <span class="chip-dot" style="background: linear-gradient(135deg, #FF050B, #0167F7);"></span>
+      <span>{resetLabel}</span>
+    </button>
+    {paises.map((pais) => (
+      <button
+        type="button"
+        data-country-id={pais.id}
+        class="map-chip"
+        style={`--chip-accent: ${pais.accent}; --chip-glow: ${pais.glow};`}
+      >
+        <span class="chip-dot" style={`background: ${pais.accent}; box-shadow: 0 0 8px ${pais.glow};`}></span>
+        <span>{pais.nombre}</span>
+      </button>
+    ))}
+  </div>
 </div>
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
@@ -25,41 +118,224 @@ const paises = [
 <style>
   .map-wrapper {
     position: relative;
+    border-radius: 1.5rem;
+    box-shadow:
+      -18px 0 45px rgba(255, 5, 11, 0.2),
+      18px 0 45px rgba(1, 103, 247, 0.18),
+      0 22px 55px rgba(0, 0, 0, 0.88);
+    transition: box-shadow 0.35s ease;
+  }
+
+  .map-wrapper:hover {
+    box-shadow:
+      -20px 0 55px rgba(255, 5, 11, 0.32),
+      20px 0 55px rgba(1, 103, 247, 0.28),
+      0 25px 65px rgba(0, 0, 0, 0.92);
   }
 
   #interactive-map {
-    background: #1b0505;
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: #1a080a;
+  }
+
+  /* Filtro luminoso */
+  :global(.leaflet-tile-pane) {
+    filter: brightness(1.18) contrast(1.22) sepia(55%) hue-rotate(312deg) saturate(2.3);
+    opacity: 0.96;
+  }
+
+  /* Cuadrícula */
+  .map-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 38px 38px;
+  }
+
+  .map-ambient-glow {
+    background:
+      radial-gradient(circle at 32% 56%, rgba(255, 5, 11, 0.18) 0%, rgba(253, 102, 0, 0.06) 28%, transparent 56%),
+      radial-gradient(circle at 76% 36%, rgba(1, 103, 247, 0.18) 0%, transparent 45%);
+  }
+
+  .map-vignette {
+    box-shadow:
+      inset 0 0 36px 6px #150404,
+      inset 0 0 18px 1px rgba(255, 255, 255, 0.08);
+    border: 1.5px solid rgba(255, 255, 255, 0.18);
+  }
+
+  :global(.leaflet-container) {
+    background: #1a080a !important;
+    font-family: 'Rockeby regular', 'Bebas Neue', sans-serif !important;
+  }
+
+  /* Animación de flujo neón en las rutas que conectan los países */
+  :global(.neon-route-dash) {
+    stroke-dasharray: 8 7;
+    animation: routeFlow 1.4s linear infinite;
+  }
+
+  :global(.neon-route-glow) {
+    filter: drop-shadow(0 0 6px currentColor);
+  }
+
+  @keyframes routeFlow {
+    to {
+      stroke-dashoffset: -30;
+    }
+  }
+
+  :global(.taqueritos-marker-icon) {
+    background: transparent !important;
+    border: none !important;
+  }
+
+  :global(.taqueritos-pin) {
+    position: relative;
+    width: 26px;
+    height: 26px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+
+  :global(.pin-radar) {
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--pin-glow, rgba(255, 5, 11, 0.55));
+    animation: pinPulse 2s cubic-bezier(0, 0.2, 0.8, 1) infinite;
+  }
+
+  :global(.pin-core) {
+    position: relative;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--pin-color, #FF050B);
+    border: 2.5px solid #ffffff;
+    box-shadow: 0 0 12px var(--pin-glow, rgba(255, 5, 11, 0.85)), 0 2px 5px rgba(0, 0, 0, 0.7);
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+  }
+
+  :global(.taqueritos-pin:hover .pin-core) {
+    transform: scale(1.32);
+    box-shadow: 0 0 18px #ffffff, 0 0 26px var(--pin-glow, rgba(255, 5, 11, 1));
+  }
+
+  @keyframes pinPulse {
+    0% {
+      transform: scale(0.6);
+      opacity: 0.95;
+    }
+    75% {
+      transform: scale(2.35);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(2.5);
+      opacity: 0;
+    }
   }
 
   :global(.country-label) {
-    background: rgba(21, 4, 4, 0.95) !important;
-    border: 1px solid #ff0000 !important;
-    color: white !important;
-    font-weight: bold !important;
-    padding: 6px 12px !important;
-    border-radius: 6px !important;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5) !important;
-    font-family: 'Bebas Neue', sans-serif !important;
-    font-size: 14px !important;
-    letter-spacing: 0.5px !important;
+    background: linear-gradient(135deg, rgba(35, 8, 12, 0.92) 0%, rgba(21, 4, 4, 0.96) 100%) !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.85) !important;
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    padding: 5px 12px !important;
+    border-radius: 8px !important;
+    box-shadow: 0 0 14px rgba(255, 5, 11, 0.35), 0 4px 12px rgba(0, 0, 0, 0.75) !important;
+    font-family: 'Rockeby regular', 'Bebas Neue', sans-serif !important;
+    font-size: 13px !important;
+    letter-spacing: 0.6px !important;
+    text-transform: uppercase !important;
+    backdrop-filter: blur(6px) !important;
+    white-space: nowrap !important;
+    transition: all 0.2s ease !important;
+    pointer-events: auto !important;
+  }
+
+  :global(.country-label:hover) {
+    border-color: #ffffff !important;
+    box-shadow: 0 0 20px rgba(1, 103, 247, 0.65), 0 0 12px rgba(255, 5, 11, 0.6) !important;
+    transform: translateY(-2px);
+  }
+
+  :global(.country-label.is-hidden-label) {
+    opacity: 0 !important;
+    pointer-events: none !important;
+    transform: scale(0.92);
   }
 
   :global(.country-label::before) {
     display: none !important;
   }
 
+  /* Barra inferior */
+  .map-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.95rem;
+    border-radius: 9999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.85);
+    background: rgba(35, 4, 5, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .map-chip:hover {
+    color: #ffffff;
+    border-color: var(--chip-accent, #FF050B);
+    box-shadow: 0 0 16px var(--chip-glow, rgba(255, 5, 11, 0.45));
+    transform: translateY(-1px);
+  }
+
+  .map-chip.active {
+    color: #ffffff;
+    background: rgba(255, 255, 255, 0.09);
+    border-color: var(--chip-accent, #ffffff);
+    box-shadow: 0 0 18px var(--chip-glow, rgba(255, 5, 11, 0.45));
+  }
+
+  .map-chip-reset.active {
+    background: linear-gradient(135deg, rgba(255, 5, 11, 0.25), rgba(1, 103, 247, 0.25));
+    border-color: rgba(255, 255, 255, 0.65);
+    box-shadow: 0 0 16px rgba(255, 255, 255, 0.18);
+  }
+
+  .chip-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    display: inline-block;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+  }
+
+  /* Popup interactivo al pasar el cursor */
   :global(.leaflet-popup-content-wrapper) {
-    background: rgba(21, 4, 4, 0.98) !important;
-    border: 2px solid #ff0000 !important;
-    border-radius: 12px !important;
-    box-shadow: 0 8px 24px rgba(255, 0, 0, 0.3) !important;
+    background: linear-gradient(160deg, #28080c 0%, #150404 100%) !important;
+    border: 1.5px solid #ffffff !important;
+    border-radius: 14px !important;
+    box-shadow:
+      0 0 24px rgba(255, 5, 11, 0.45),
+      0 0 36px rgba(1, 103, 247, 0.25),
+      0 10px 30px rgba(0, 0, 0, 0.9) !important;
     padding: 0 !important;
+    backdrop-filter: blur(8px) !important;
   }
 
   :global(.leaflet-popup-content) {
     margin: 0 !important;
-    padding: 16px !important;
+    padding: 16px 20px !important;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -67,47 +343,112 @@ const paises = [
   }
 
   :global(.leaflet-popup-tip) {
-    background: rgba(21, 4, 4, 0.98) !important;
-    border: 2px solid #ff0000 !important;
+    background: #150404 !important;
+    border: 1.5px solid #ffffff !important;
     border-top: none !important;
     border-right: none !important;
   }
 
-  :global(.leaflet-container) {
-    background: #1b0505 !important;
-  }
-
-  :global(.leaflet-tile-pane) {
-    opacity: 0.85;
-  }
-
   :global(.logo-popup) {
-    width: 80px;
+    width: 75px;
     height: auto;
-    filter: drop-shadow(0 4px 8px rgba(255, 0, 0, 0.3));
+    filter: drop-shadow(0 4px 10px rgba(255, 5, 11, 0.55));
   }
 
   :global(.country-name-popup) {
-    color: white;
-    font-family: 'Bebas Neue', sans-serif;
+    color: #ffffff;
+    font-family: 'Rockeby regular', 'Bebas Neue', sans-serif;
     font-size: 18px;
-    font-weight: bold;
+    font-weight: 800;
     letter-spacing: 1px;
     text-align: center;
+    text-transform: uppercase;
+    text-shadow: 0 0 10px rgba(255, 5, 11, 0.6);
+  }
+
+  /* Controles de zoom */
+  :global(.leaflet-control-zoom) {
+    border: 1.5px solid rgba(255, 255, 255, 0.35) !important;
+    border-radius: 10px !important;
+    overflow: hidden;
+    box-shadow: 0 0 15px rgba(1, 103, 247, 0.25), 0 4px 15px rgba(0, 0, 0, 0.8) !important;
+  }
+
+  :global(.leaflet-control-zoom a) {
+    background: rgba(21, 4, 4, 0.92) !important;
+    color: #ffffff !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18) !important;
+    transition: all 0.2s ease !important;
+    font-weight: bold !important;
+  }
+
+  :global(.leaflet-control-zoom a:hover) {
+    background: #FF050B !important;
+    color: #ffffff !important;
+    box-shadow: 0 0 12px #FF050B;
+  }
+
+  :global(.leaflet-control-zoom a:last-child) {
+    border-bottom: none !important;
+  }
+
+  :global(.leaflet-control-attribution) {
+    background: rgba(21, 4, 4, 0.85) !important;
+    color: rgba(255, 255, 255, 0.5) !important;
+    font-size: 11px !important;
+    border-top-left-radius: 8px !important;
+    border: 1px solid rgba(255, 255, 255, 0.14) !important;
+    border-right: none !important;
+    border-bottom: none !important;
+    padding: 3px 8px !important;
+  }
+
+  :global(.leaflet-control-attribution a) {
+    color: #5ca2ff !important;
+    text-decoration: none !important;
+  }
+
+  :global(.leaflet-control-attribution a:hover) {
+    text-decoration: underline !important;
+    color: #ffffff !important;
   }
 </style>
 
 <script is:inline src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-<script define:vars={{ paises }}>
+<script define:vars={{ paises, routes }}>
+  function createCurvedArc(from, to, curveOffset, steps = 32) {
+    const midLat = (from[0] + to[0]) / 2 + curveOffset;
+    const midLng = (from[1] + to[1]) / 2;
+    const points = [];
+
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      const inv = 1 - t;
+      const lat = inv * inv * from[0] + 2 * inv * t * midLat + t * t * to[0];
+      const lng = inv * inv * from[1] + 2 * inv * t * midLng + t * t * to[1];
+      points.push([lat, lng]);
+    }
+    return points;
+  }
+
   function initMap() {
     const mapElement = document.getElementById('interactive-map');
     if (!mapElement || typeof L === 'undefined') return;
-    if (mapElement._leaflet_id) return;
+
+    if (mapElement._leaflet_id) {
+      if (mapElement._leaflet_map) {
+        mapElement._leaflet_map.remove();
+      }
+      delete mapElement._leaflet_id;
+    }
+
+    const defaultCenter = [14.2, -81.5];
+    const defaultZoom = 5;
 
     const map = L.map('interactive-map', {
-      center: [14, -84],
-      zoom: 5,
+      center: defaultCenter,
+      zoom: defaultZoom,
       zoomControl: true,
       scrollWheelZoom: true,
       dragging: true,
@@ -115,31 +456,69 @@ const paises = [
       maxZoom: 8
     });
 
-    // Mapa de Esri
+    mapElement._leaflet_map = map;
+
     L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
       attribution: '&copy; Esri',
       maxZoom: 16
     }).addTo(map);
 
-    // Agregar marcadores para cada país
-    paises.forEach(pais => {
-      const marker = L.circleMarker(pais.coords, {
-        color: '#ff0000',
-        fillColor: '#ff0000',
-        fillOpacity: 0.9,
-        radius: 10,
-        weight: 3
+    //Rutas entre países
+    routes.forEach(route => {
+      const arcPoints = createCurvedArc(route.from, route.to, route.curve);
+
+      L.polyline(arcPoints, {
+        color: route.color,
+        weight: 5,
+        opacity: 0.22,
+        interactive: false
       }).addTo(map);
 
-      // Label permanente
-      marker.bindTooltip(pais.nombre, {
-        permanent: true,
-        direction: 'bottom',
-        className: 'country-label',
-        offset: [0, 12]
+      L.polyline(arcPoints, {
+        color: route.color,
+        weight: 2.2,
+        opacity: 0.92,
+        className: 'neon-route-dash',
+        interactive: false
+      }).addTo(map);
+    });
+
+    const markersById = {};
+    let selectedCountryId = null;
+
+    function setLabelHidden(marker, hidden) {
+      const tooltipEl = marker.getTooltip()?.getElement();
+      if (tooltipEl) {
+        tooltipEl.classList.toggle('is-hidden-label', hidden);
+      }
+    }
+
+    paises.forEach(pais => {
+      const customIcon = L.divIcon({
+        className: 'taqueritos-marker-icon',
+        html: `
+          <div class="taqueritos-pin" style="--pin-color: ${pais.accent}; --pin-glow: ${pais.glow};">
+            <span class="pin-radar"></span>
+            <span class="pin-core"></span>
+          </div>
+        `,
+        iconSize: [26, 26],
+        iconAnchor: [13, 13],
+        popupAnchor: [0, -14],
+        tooltipAnchor: pais.offset || [0, 16]
       });
 
-      // Popup con logo al hacer hover
+      const marker = L.marker(pais.coords, { icon: customIcon }).addTo(map);
+      markersById[pais.id] = marker;
+
+      marker.bindTooltip(pais.nombre, {
+        permanent: true,
+        direction: pais.direction || 'bottom',
+        className: 'country-label',
+        offset: pais.offset || [0, 14]
+      });
+
+      // Popup con logo
       const popupContent = `
         <div>
           <img 
@@ -153,30 +532,81 @@ const paises = [
 
       marker.bindPopup(popupContent, {
         closeButton: false,
+        autoPan: false,
         offset: [0, -10]
       });
 
-      // Efectos hover
-      marker.on('mouseover', function(e) {
-        this.setStyle({ 
-          radius: 14, 
-          fillOpacity: 1,
-          weight: 4
-        });
+      marker.on('popupopen', function() {
+        setLabelHidden(this, true);
+      });
+
+      marker.on('popupclose', function() {
+        setLabelHidden(this, false);
+      });
+
+      marker.on('mouseover', function() {
         this.openPopup();
       });
 
-      marker.on('mouseout', function(e) {
-        this.setStyle({ 
-          radius: 10, 
-          fillOpacity: 0.9,
-          weight: 3
-        });
+      marker.on('mouseout', function() {
+        if (selectedCountryId === pais.id) return;
         setTimeout(() => {
-          this.closePopup();
+          if (selectedCountryId !== pais.id) {
+            this.closePopup();
+          }
         }, 200);
       });
+
+      marker.on('click', function() {
+        selectedCountryId = pais.id;
+        map.flyTo(pais.coords, 6, { duration: 0.8 });
+        this.openPopup();
+        setActiveChip(pais.id);
+      });
     });
+
+    map.on('click', () => {
+      selectedCountryId = null;
+      setActiveChip(null);
+    });
+
+    const nav = document.getElementById('map-country-nav');
+    function setActiveChip(activeId) {
+      if (!nav) return;
+      nav.querySelectorAll('.map-chip').forEach(btn => {
+        const isReset = btn.hasAttribute('data-country-reset');
+        const btnId = btn.getAttribute('data-country-id');
+        const shouldActivate = activeId ? btnId === activeId : isReset;
+        btn.classList.toggle('active', shouldActivate);
+      });
+    }
+
+    if (nav) {
+      nav.querySelectorAll('[data-country-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('data-country-id');
+          const pais = paises.find(p => p.id === id);
+          if (!pais) return;
+          selectedCountryId = id;
+          setActiveChip(id);
+          const marker = markersById[id];
+          if (marker) {
+            marker.openPopup();
+          }
+          map.flyTo(pais.coords, 6, { duration: 0.85 });
+        });
+      });
+
+      const resetBtn = nav.querySelector('[data-country-reset]');
+      if (resetBtn) {
+        resetBtn.addEventListener('click', () => {
+          selectedCountryId = null;
+          setActiveChip(null);
+          map.closePopup();
+          map.flyTo(defaultCenter, defaultZoom, { duration: 0.85 });
+        });
+      }
+    }
   }
 
   // Inicializar cuando el DOM esté listo
