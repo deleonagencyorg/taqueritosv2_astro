@@ -32,6 +32,8 @@ const locale: Locale = currentLang || (validLocales.includes(urlLang as Locale) 
 
 // Get contact data from locale
 const contact = locale === 'es' ? contactEs : contactEn;
+const mapsApiKey = (import.meta.env.PUBLIC_MAPS_API_KEY || '').trim();
+const mapsId = '448e05f1a0da421b8a1e46e0';
 
 // Meta information
 const title = contact.title;
@@ -69,7 +71,16 @@ const headerColors = {
     </div>
     
     <!-- Offices Section -->
-    <div class="mx-auto p-8">
+    <div
+      class="mx-auto p-8"
+      data-contact-offices
+      data-contact-locations={JSON.stringify(contact.offices.locations)}
+      data-maps-key={mapsApiKey}
+      data-maps-id={mapsId}
+      data-pin-background="#FF050B"
+      data-pin-border="#FFFFFF"
+      data-pin-glyph="#FFFFFF"
+    >
       <h3 class="text-white text-2xl md:text-4xl italic font-title uppercase font-bold mb-4 flex items-center justify-center gap-1">
         <span class="font-title">{contact.offices.title.split(' ')[0]} {contact.offices.title.split(' ')[1]}</span>
       </h3>
@@ -97,26 +108,29 @@ const headerColors = {
             <!-- Map -->
             <div class="rounded-2xl p-6 shadow-lg mb-4 bg-white border-[3px] border-[#FF0000]">
             <div class="w-full overflow-hidden rounded-xl" style="height: 500px;">
-              <!-- Container for all map iframes -->
-              <div id="maps-container" style="width: 100%; height: 100%;">
-                {Object.entries(contact.offices.locations).map(([countryCode, location]: [string, any], index: number) => (
-                  <div 
-                    data-map-country={countryCode}
-                    style={`width: 100%; height: 100%; ${index === 0 ? 'display: block;' : 'display: none;'}`}
-                  >
-                    <iframe
-                      src={location.mapEmbed}
-                      width="100%"
-                      height="100%"
-                      frameborder="0"
-                      allowfullscreen="allowfullscreen"
-                      aria-hidden="false"
-                      style="width: 100%; height: 100%; border: 0;"
-                      title={`${location.name} Map`}
-                    ></iframe>
-                  </div>
-                ))}
-              </div>
+              {mapsApiKey && mapsId ? (
+                <div data-office-map class="h-full w-full" role="region" aria-label="Mapa de oficinas"></div>
+              ) : (
+                <div id="maps-container" style="width: 100%; height: 100%;">
+                  {Object.entries(contact.offices.locations).map(([countryCode, location]: [string, any], index: number) => (
+                    <div
+                      data-map-country={countryCode}
+                      style={`width: 100%; height: 100%; ${index === 0 ? 'display: block;' : 'display: none;'}`}
+                    >
+                      <iframe
+                        src={location.mapEmbed}
+                        width="100%"
+                        height="100%"
+                        frameborder="0"
+                        allowfullscreen="allowfullscreen"
+                        aria-hidden="false"
+                        style="width: 100%; height: 100%; border: 0;"
+                        title={`${location.name} Map`}
+                      ></iframe>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -222,21 +236,17 @@ const headerColors = {
             officeImage.alt = office.name;
           }
           
-          // Update map iframe visibility
-          console.log('Updating map visibility for country:', countryCode);
-          
-          // First hide all maps
+          if (typeof window.showOfficeOnMap === 'function') {
+            window.showOfficeOnMap(countryCode);
+          }
+
           mapContainers.forEach(container => {
             container.style.display = 'none';
           });
-          
-          // Then show the selected one
+
           const selectedMap = document.querySelector(`[data-map-country="${countryCode}"]`);
           if (selectedMap) {
             selectedMap.style.display = 'block';
-            console.log('Showing map container:', countryCode);
-          } else {
-            console.error('No map container found for country code:', countryCode);
           }
         }
         
@@ -280,6 +290,17 @@ const headerColors = {
       //  - duplicate event listeners from double DOMContentLoaded + setTimeout calls
       //  - the 500 ms setTimeout that was resetting the selected country to Honduras
       document.addEventListener('astro:page-load', initializeCountryTabs);
+    </script>
+    <script>
+      import { mountOfficeMap } from '../../components/contact/officeMap';
+
+      const bootOfficeMap = () => {
+        const root = document.querySelector('[data-contact-offices]');
+        if (root instanceof HTMLElement) mountOfficeMap(root);
+      };
+
+      document.addEventListener('astro:page-load', bootOfficeMap);
+      bootOfficeMap();
     </script>
   </div>
 </MainLayout>
