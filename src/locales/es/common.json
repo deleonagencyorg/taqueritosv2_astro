@@ -80,6 +80,16 @@
     "slider": [
       {
         "id": "slide1",
+        "desktop": "https://snack.yummiespromociones.com/SnacksyummiesAssets/concacaf.webp",
+        "mobile": "https://snack.yummiespromociones.com/SnacksyummiesAssets/concacaf-banner-mobile.webp",
+        "alt": "Taqueritos Concacaf",
+        "title": "",
+        "description": "",
+        "link": "",
+        "type": "banner"
+      },
+      {
+        "id": "slide2",
         "desktop": "https://snack.yummiespromociones.com/SnacksyummiesAssets/lavaslider.webp",
         "mobile": "https://snack.yummiespromociones.com/SnacksyummiesAssets/lavaslider.webp",
         "alt": "Taqueritos Lava",
@@ -96,7 +106,7 @@
         "product_cta_link": "/es/productos/taqueritos-lava"
       },
       {
-        "id": "slide2",
+        "id": "slide3",
         "desktop": "https://snack.yummiespromociones.com/SnacksyummiesAssets/fuegoslider.webp",
         "mobile": "https://snack.yummiespromociones.com/SnacksyummiesAssets/fuegoslider.webp",
         "alt": "Taqueritos",
