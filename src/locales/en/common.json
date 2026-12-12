@@ -146,6 +146,36 @@
   ],
   "games": [
     {
+      "id": "ricopop",
+      "name": "Ricopop",
+      "href": "/games/ricopop/index.html"
+    },
+    {
+      "id": "ninja-shot",
+      "name": "Ninja Shot",
+      "href": "/games/ninjashot/index.html"
+    },
+    {
+      "id": "ninja-frog",
+      "name": "La aventura de la rana ninja",
+      "href": "/games/ninjafrog/index.html"
+    },
+    {
+      "id": "christmas-furious",
+      "name": "Christmas Furious",
+      "href": "/games/navidad2026/index.html"
+    },
+    {
+      "id": "kart-stroop",
+      "name": "Kart Stroop",
+      "href": "/games/kart/index.html"
+    },
+    {
+      "id": "indiara",
+      "name": "Indiara y la calavera de oro",
+      "href": "/games/indiara/index.html"
+    },
+    {
       "id": "dont-crash",
       "name": "Don't Crash",
       "href": "/games/dontcrash/index.html"
