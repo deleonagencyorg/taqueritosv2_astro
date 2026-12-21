@@ -1,0 +1,418 @@
+{
+  "sfx": {
+    "ball_return": {
+      "file": "sfx/ball_return.mp3",
+      "dur": 0.209,
+      "desc": "Soft rounded short plip of a small ball dropping into a collector, gentle, single sound"
+    },
+    "break_glass": {
+      "file": "sfx/break_glass.mp3",
+      "dur": 0.679,
+      "desc": "Small crystal gem shattering, satisfying sparkly crack and tiny glass debris tinkle, short, bright, game sound effect"
+    },
+    "break_heavy": {
+      "file": "sfx/break_heavy.mp3",
+      "dur": 0.888,
+      "desc": "Heavy thick crystal block shattering into chunky pieces, crunchy crack with glassy debris, short and punchy, game sound effect"
+    },
+    "combo": {
+      "file": "sfx/combo.mp3",
+      "dur": 0.549,
+      "desc": "Short rising sparkly arpeggio blip, three quick bright notes, arcade combo sound"
+    },
+    "core_boom": {
+      "file": "sfx/core_boom.mp3",
+      "dur": 0.993,
+      "desc": "Compact punchy low explosion boom with a sparkly crystalline glitter tail, short, tight, arcade game sound effect, no long rumble"
+    },
+    "danger": {
+      "file": "sfx/danger.mp3",
+      "dur": 0.679,
+      "desc": "Gentle but urgent warning, two soft electronic alarm blips, arcade game, not harsh"
+    },
+    "descend": {
+      "file": "sfx/descend.mp3",
+      "dur": 0.549,
+      "desc": "Low smooth sliding rumble of a heavy stone grid shifting down one step, short soft thud at the end"
+    },
+    "hit_glass": {
+      "file": "sfx/hit_glass.mp3",
+      "dur": 0.444,
+      "desc": "Single crisp clean glass crystal tink, one strike of a small crystal bell, clear bright musical pitch, very short ring, no reverb, isolated game sound"
+    },
+    "hit_heavy": {
+      "file": "sfx/hit_heavy.mp3",
+      "dur": 0.418,
+      "desc": "Single dull heavy clonk hitting a thick armored crystal block, small metallic ring, short, isolated game impact sound"
+    },
+    "launch": {
+      "file": "sfx/launch.mp3",
+      "dur": 0.261,
+      "desc": "Tiny soft energy ball launch, quick airy \"thwip\" pew, crisp and gentle, single short shot, no echo, game sound effect"
+    },
+    "lose": {
+      "file": "sfx/lose.mp3",
+      "dur": 1.28,
+      "desc": "Short descending deflating synth tones, gentle sad arcade game over, cartoonish"
+    },
+    "pulse_charge": {
+      "file": "sfx/pulse_charge.mp3",
+      "dur": 0.679,
+      "desc": "Magical energy power-up charge whoosh rising in pitch, shimmering synth, short, arcade game"
+    },
+    "pulse_hit": {
+      "file": "sfx/pulse_hit.mp3",
+      "dur": 0.993,
+      "desc": "Powerful magic energy impact, deep bass thump plus bright shimmering sparkle burst, short, arcade game"
+    },
+    "star": {
+      "file": "sfx/star.mp3",
+      "dur": 0.627,
+      "desc": "Bright magical sparkle ding, single high chime for awarding a star, short"
+    },
+    "tap_start": {
+      "file": "sfx/tap_start.mp3",
+      "dur": 0.731,
+      "desc": "Satisfying chunky start game confirm sound with sparkle shimmer, arcade, short"
+    },
+    "ui_back": {
+      "file": "sfx/ui_back.mp3",
+      "dur": 0.131,
+      "desc": "Soft low muted user interface click, short"
+    },
+    "ui_click": {
+      "file": "sfx/ui_click.mp3",
+      "dur": 0.131,
+      "desc": "Soft rounded user interface button pop click, short, pleasant"
+    },
+    "unlock": {
+      "file": "sfx/unlock.mp3",
+      "dur": 1.045,
+      "desc": "Magical reward chime, shimmering ascending bells, unlocking a new item, short"
+    },
+    "wall_tick": {
+      "file": "sfx/wall_tick.mp3",
+      "dur": 0.157,
+      "desc": "Very soft tiny tick of a small hard ball bouncing off a smooth wall, single faint click, isolated"
+    },
+    "whoosh": {
+      "file": "sfx/whoosh.mp3",
+      "dur": 0.47,
+      "desc": "Quick airy transition swoosh, smooth, short"
+    },
+    "win": {
+      "file": "sfx/win.mp3",
+      "dur": 1.75,
+      "desc": "Bright short arcade victory flourish, rising sparkly synth arpeggio with a happy final chime"
+    }
+  },
+  "voice": {
+    "en": {
+      "awesome": {
+        "file": "voice/en/awesome.mp3",
+        "dur": 0.967,
+        "text": "[excited] [shouting] Awesome!"
+      },
+      "boom": {
+        "file": "voice/en/boom.mp3",
+        "dur": 0.862,
+        "text": "[shouting] Boom!"
+      },
+      "careful": {
+        "file": "voice/en/careful.mp3",
+        "dur": 1.071,
+        "text": "[nervous] Careful!"
+      },
+      "chain": {
+        "file": "voice/en/chain.mp3",
+        "dur": 1.411,
+        "text": "[excited] Chain reaction!"
+      },
+      "champion": {
+        "file": "voice/en/champion.mp3",
+        "dur": 2.168,
+        "text": "[excited] [shouting] You did it! Champion!"
+      },
+      "clear": {
+        "file": "voice/en/clear.mp3",
+        "dur": 1.332,
+        "text": "[excited] Level clear!"
+      },
+      "closecall": {
+        "file": "voice/en/closecall.mp3",
+        "dur": 1.332,
+        "text": "[relieved] Close call!"
+      },
+      "finale": {
+        "file": "voice/en/finale.mp3",
+        "dur": 1.228,
+        "text": "[excited] Final level!"
+      },
+      "great": {
+        "file": "voice/en/great.mp3",
+        "dur": 0.784,
+        "text": "[excited] Great!"
+      },
+      "lastone": {
+        "file": "voice/en/lastone.mp3",
+        "dur": 1.071,
+        "text": "[excited] Last one!"
+      },
+      "letsgo": {
+        "file": "voice/en/letsgo.mp3",
+        "dur": 1.202,
+        "text": "[excited] Let's go!"
+      },
+      "newrecord": {
+        "file": "voice/en/newrecord.mp3",
+        "dur": 1.202,
+        "text": "[excited] [shouting] New record!"
+      },
+      "nice": {
+        "file": "voice/en/nice.mp3",
+        "dur": 0.914,
+        "text": "[excited] Nice!"
+      },
+      "perfect": {
+        "file": "voice/en/perfect.mp3",
+        "dur": 0.888,
+        "text": "[excited] [shouting] Perfect!"
+      },
+      "pulse": {
+        "file": "voice/en/pulse.mp3",
+        "dur": 1.149,
+        "text": "[excited] Pulse ready!"
+      },
+      "title": {
+        "file": "voice/en/title.mp3",
+        "dur": 1.123,
+        "text": "[excited] [shouting] Ricopop!"
+      },
+      "tryagain": {
+        "file": "voice/en/tryagain.mp3",
+        "dur": 1.019,
+        "text": "[warmly] Try again!"
+      },
+      "unstoppable": {
+        "file": "voice/en/unstoppable.mp3",
+        "dur": 1.358,
+        "text": "[shouting] Unstoppable!"
+      }
+    },
+    "pt": {
+      "awesome": {
+        "file": "voice/pt/awesome.mp3",
+        "dur": 1.28,
+        "text": "[excited] [shouting] Incrível!"
+      },
+      "boom": {
+        "file": "voice/pt/boom.mp3",
+        "dur": 0.758,
+        "text": "[shouting] Bum!"
+      },
+      "careful": {
+        "file": "voice/pt/careful.mp3",
+        "dur": 0.888,
+        "text": "[nervous] Cuidado!"
+      },
+      "chain": {
+        "file": "voice/pt/chain.mp3",
+        "dur": 1.698,
+        "text": "[excited] Reação em cadeia!"
+      },
+      "champion": {
+        "file": "voice/pt/champion.mp3",
+        "dur": 2.508,
+        "text": "[excited] [shouting] Você conseguiu! Campeão!"
+      },
+      "clear": {
+        "file": "voice/pt/clear.mp3",
+        "dur": 1.62,
+        "text": "[excited] Fase completa!"
+      },
+      "closecall": {
+        "file": "voice/pt/closecall.mp3",
+        "dur": 1.384,
+        "text": "[relieved] Foi por pouco!"
+      },
+      "finale": {
+        "file": "voice/pt/finale.mp3",
+        "dur": 1.358,
+        "text": "[excited] Fase final!"
+      },
+      "great": {
+        "file": "voice/pt/great.mp3",
+        "dur": 1.228,
+        "text": "[excited] Mandou bem!"
+      },
+      "lastone": {
+        "file": "voice/pt/lastone.mp3",
+        "dur": 1.437,
+        "text": "[excited] Só falta um!"
+      },
+      "letsgo": {
+        "file": "voice/pt/letsgo.mp3",
+        "dur": 1.071,
+        "text": "[excited] Vamos lá!"
+      },
+      "newrecord": {
+        "file": "voice/pt/newrecord.mp3",
+        "dur": 1.541,
+        "text": "[excited] [shouting] Novo recorde!"
+      },
+      "nice": {
+        "file": "voice/pt/nice.mp3",
+        "dur": 0.967,
+        "text": "[excited] Boa!"
+      },
+      "perfect": {
+        "file": "voice/pt/perfect.mp3",
+        "dur": 1.437,
+        "text": "[excited] [shouting] Perfeito!"
+      },
+      "pulse": {
+        "file": "voice/pt/pulse.mp3",
+        "dur": 1.698,
+        "text": "[excited] Pulso carregado!"
+      },
+      "title": {
+        "file": "voice/pt/title.mp3",
+        "dur": 1.28,
+        "text": "[excited] [shouting] Ricopop!"
+      },
+      "tryagain": {
+        "file": "voice/pt/tryagain.mp3",
+        "dur": 0.993,
+        "text": "[warmly] Tenta de novo!"
+      },
+      "unstoppable": {
+        "file": "voice/pt/unstoppable.mp3",
+        "dur": 1.411,
+        "text": "[shouting] Imparável!"
+      }
+    },
+    "es": {
+      "awesome": {
+        "file": "voice/es/awesome.mp3",
+        "dur": 1.254,
+        "text": "[excited] [shouting] ¡Increíble!"
+      },
+      "boom": {
+        "file": "voice/es/boom.mp3",
+        "dur": 0.914,
+        "text": "[shouting] ¡Bum!"
+      },
+      "careful": {
+        "file": "voice/es/careful.mp3",
+        "dur": 0.862,
+        "text": "[nervous] ¡Cuidado!"
+      },
+      "chain": {
+        "file": "voice/es/chain.mp3",
+        "dur": 1.646,
+        "text": "[excited] ¡Reacción en cadena!"
+      },
+      "champion": {
+        "file": "voice/es/champion.mp3",
+        "dur": 2.168,
+        "text": "[excited] [shouting] ¡Lo lograste! ¡Campeón!"
+      },
+      "clear": {
+        "file": "voice/es/clear.mp3",
+        "dur": 1.489,
+        "text": "[excited] ¡Nivel superado!"
+      },
+      "closecall": {
+        "file": "voice/es/closecall.mp3",
+        "dur": 1.332,
+        "text": "[relieved] ¡Por poco!"
+      },
+      "finale": {
+        "file": "voice/es/finale.mp3",
+        "dur": 1.306,
+        "text": "[excited] ¡Nivel final!"
+      },
+      "great": {
+        "file": "voice/es/great.mp3",
+        "dur": 0.967,
+        "text": "[excited] ¡Genial!"
+      },
+      "lastone": {
+        "file": "voice/es/lastone.mp3",
+        "dur": 1.463,
+        "text": "[excited] ¡Solo uno más!"
+      },
+      "letsgo": {
+        "file": "voice/es/letsgo.mp3",
+        "dur": 0.967,
+        "text": "[excited] ¡Vamos!"
+      },
+      "newrecord": {
+        "file": "voice/es/newrecord.mp3",
+        "dur": 1.437,
+        "text": "[excited] [shouting] ¡Nuevo récord!"
+      },
+      "nice": {
+        "file": "voice/es/nice.mp3",
+        "dur": 0.94,
+        "text": "[excited] ¡Bien!"
+      },
+      "perfect": {
+        "file": "voice/es/perfect.mp3",
+        "dur": 1.123,
+        "text": "[excited] [shouting] ¡Perfecto!"
+      },
+      "pulse": {
+        "file": "voice/es/pulse.mp3",
+        "dur": 1.384,
+        "text": "[excited] ¡Pulso listo!"
+      },
+      "title": {
+        "file": "voice/es/title.mp3",
+        "dur": 1.202,
+        "text": "[excited] [shouting] ¡Ricopop!"
+      },
+      "tryagain": {
+        "file": "voice/es/tryagain.mp3",
+        "dur": 1.437,
+        "text": "[warmly] ¡Inténtalo otra vez!"
+      },
+      "unstoppable": {
+        "file": "voice/es/unstoppable.mp3",
+        "dur": 1.149,
+        "text": "[shouting] ¡Imparable!"
+      }
+    }
+  },
+  "music": [
+    {
+      "id": "bouncy-arcade-groove",
+      "file": "music/bouncy-arcade-groove.mp3",
+      "dur": 65.1
+    },
+    {
+      "id": "neon-chain-reaction",
+      "file": "music/neon-chain-reaction.mp3",
+      "dur": 110.2
+    },
+    {
+      "id": "neon-puzzle",
+      "file": "music/neon-puzzle.mp3",
+      "dur": 68.6
+    }
+  ],
+  "voices": {
+    "en": {
+      "voice_id": "6dcFFb31LVaCdYevmTAx",
+      "name": "Jerry B. - Announcer & Broadcast Voice"
+    },
+    "pt": {
+      "voice_id": "Fjiik8aKXNDjmxd1Q2jF",
+      "name": "Nassif - Narracao Esportiva e Hype"
+    },
+    "es": {
+      "voice_id": "9XaoraKgpXhItOQktYsV",
+      "name": "Zabra - Energetic and Engaging Announcer"
+    }
+  }
+}

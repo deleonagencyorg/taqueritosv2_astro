@@ -19,12 +19,15 @@ export const cmsClient = {
         .map(([key, value]) => [key, String(value)])
     ).toString();
 
-    const response = await fetch(url.toString(), {
-      headers: {
-        Authorization: `Bearer ${CMS_TOKEN}`,
-        'Content-Type': 'application/json',
-      },
-    });
+    const headers: Record<string, string> = {
+      Authorization: `Bearer ${CMS_TOKEN}`,
+      'Content-Type': 'application/json',
+    };
+    if (cmsConfig.environment) {
+      headers['X-CMS-Environment'] = cmsConfig.environment;
+    }
+
+    const response = await fetch(url.toString(), { headers });
 
     if (!response.ok) {
       throw new Error(`CMS Error ${response.status}: ${response.statusText} (${cleanEndpoint})`);
