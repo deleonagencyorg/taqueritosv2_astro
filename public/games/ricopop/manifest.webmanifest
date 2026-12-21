@@ -1,0 +1,17 @@
+{
+  "name": "Ricopop",
+  "short_name": "Ricopop",
+  "description": "Aim, bounce, boom. Fire volleys of glowing balls into crystal formations and set off chain reactions.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#3a1016",
+  "theme_color": "#3a1016",
+  "categories": ["games"],
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

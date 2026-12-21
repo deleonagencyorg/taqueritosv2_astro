@@ -99,7 +99,9 @@ const LEGACY_KEYS: Record<string, string> = {
 };
 
 function legacyKey(item: MenuItem): string {
-  return LEGACY_KEYS[item.action] || item.id;
+  if (LEGACY_KEYS[item.action]) return LEGACY_KEYS[item.action];
+  if (item.href === '#games') return 'games';
+  return item.id;
 }
 
 const legacyMenuByLocale = new TtlCache<string, Promise<{ navigation: NavigationData | null; items: LegacyMenuItem[] }>>();

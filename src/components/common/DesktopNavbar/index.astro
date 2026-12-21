@@ -4,6 +4,7 @@ import type { Locale } from '../../../i18n/i18n';
 import { getLegacyMenu } from '../../../services/api/navigation';
 import { getSiteTexts, text } from '../../../services/api/site-texts';
 import { getAllProducts } from '../../../services/api/products';
+import { getNavGames } from '../../../services/games';
 import { logos } from '../../../config/assets';
 import type { HeaderColorConfig } from '../../../config/headerColors';
 import SocialMediaIcons from '../SocialMediaIcons/index.astro';
@@ -60,7 +61,7 @@ const isActive = (href: string) => {
 
 const products = cmsProducts;
 // Obtener juegos para el menú desplegable
-const games = (rawMenuItems.find((item) => item.id === 'games')?.submenu ?? []).map((game) => ({ name: game.text, href: game.href }));
+const games = getNavGames(rawMenuItems, currentLang);
 ---
 
 <!-- Desktop Navigation -->

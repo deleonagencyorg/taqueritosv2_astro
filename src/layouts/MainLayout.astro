@@ -7,9 +7,8 @@ import { getCurrentCommonTexts, type Locale } from '../i18n/i18n';
 import Header from '../components/common/Header/index.astro';
 import Footer from '../components/common/Footer/index.astro';
 import MobileMenu from '../components/common/MobileMenu/index.astro';
-import I18nProvider from '../components/i18n/I18nProvider.astro';
-import { routesConfig } from '../config/routes';
 import { getHeaderColors } from '../config/headerColors';
+import { getPageSeo } from '../config/seo';
 import { ClientRouter } from "astro:transitions";
 import "../styles/global.css";
 import StockistModal from '../components/common/StockistModal.astro';
@@ -26,14 +25,22 @@ export interface Props {
     textColor?: string;
     isSpecialBackground?: boolean;
   };
+  noindex?: boolean;
 }
 
-const { title, description, class: className, headerColors } = Astro.props;
+const { title, description, class: className, headerColors, noindex = false } = Astro.props;
 
-function withTaqueritosPrefix(value?: string) {
+function formatTitle(value?: string) {
   if (!value) return undefined;
-  return value.startsWith('Taqueritos - ') ? value : `Taqueritos - ${value}`;
+  const trimmed = value.trim();
+  if (!trimmed) return 'Taqueritos';
+  if (trimmed.includes('|')) return trimmed;
+  const stripped = trimmed.replace(/^Taqueritos\s*-\s*/i, '').trim();
+  if (/^taqueritos\b/i.test(stripped)) return stripped;
+  return `${stripped} | Taqueritos`;
 }
+
+const pageSeo = await getPageSeo(Astro.url.pathname);
 
 const pathSegments = Astro.url.pathname.split('/');
 const langFromUrl = pathSegments[1] as Locale;
@@ -67,24 +74,28 @@ if (headerColors) {
     </script>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="alternate" type="text/plain" href="/llms.txt" title="Guía del sitio para modelos de lenguaje" />
     <GoogleTagManager />
     <MetaPixel /> <TikTokPixel />
     <Favicon />
-    {title && <title>{withTaqueritosPrefix(title)}</title>}
+    {title && <title>{formatTitle(title)}</title>}
     {description && <meta name="description" content={description} />}
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
+    <link rel="canonical" href={pageSeo.canonical} />
+    {!noindex && pageSeo.alternates.map((alternate) => (
+      <link rel="alternate" hreflang={alternate.hreflang} href={alternate.href} />
+    ))}
     <ClientRouter />
     <slot name="head" />
   </head>
   <body class={`font-sans min-h-screen flex flex-col ${className || ''}`}>
-    <I18nProvider>
-      <slot name="header">
-        <Header currentLang={currentLang} headerColors={headerColors} />
-      </slot>
-      <main class="flex-1 flex flex-col overflow-hidden">
-        <slot />
-      </main>
-      <Footer currentLang={currentLang} />
-    </I18nProvider>
+    <slot name="header">
+      <Header currentLang={currentLang} headerColors={headerColors} />
+    </slot>
+    <main class="flex-1 flex flex-col overflow-hidden">
+      <slot />
+    </main>
+    <Footer currentLang={currentLang} />
     
     <MobileMenu currentLang={currentLang} headerColorConfig={customHeaderConfig} />
     <StockistModal products={products} stockists={stockists} locale={currentLang} />

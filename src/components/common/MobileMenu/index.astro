@@ -6,6 +6,7 @@ import { getLegacyMenu } from '../../../services/api/navigation';
 import { getSiteTexts, text } from '../../../services/api/site-texts';
 import { getAllProducts } from '../../../services/api/products';
 import { getSocialMediaLinks, socialMediaByPlatform } from '../../../services/api/social-media';
+import { getNavGames } from '../../../services/games';
 import { socialMediaIconUrls, logos } from '../../../config/assets';
 import type { HeaderColorConfig } from '../../../config/headerColors';
 import SocialMediaIcons from '../SocialMediaIcons/index.astro';
@@ -53,7 +54,7 @@ const menuItemsWithContact = [...menuItemsOrdered, contactMenuItem];
 
 const products = cmsProducts;
 // Obtener juegos para el submenú de "Juegos"
-const games = (rawMenuItems.find((item) => item.id === 'games')?.submenu ?? []).map((game) => ({ name: game.text, href: game.href }));
+const games = getNavGames(rawMenuItems, currentLang);
 
 const openMenuLabel = menu.navigation?.openMenuLabel || 'Open main menu';
 const closeMenuLabel = menu.navigation?.closeMenuLabel || 'Close main menu';

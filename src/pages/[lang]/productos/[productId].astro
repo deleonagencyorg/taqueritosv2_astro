@@ -1,39 +1,23 @@
 ---
 // src/pages/[lang]/productos/[productId].astro
 import { setLocale, type Locale } from '../../../i18n/i18n';
-import { getAllProducts } from '../../../services/api/products';
+import { getProductBySlug } from '../../../services/api/products';
 import MainLayout from '../../../layouts/MainLayout.astro';
 import ProductDetail from '../../../views/Products/Detail/index.astro';
 
-
-export async function getStaticPaths() {
-  // Obtener todos los idiomas y productos disponibles
-  const locales = ['es'];
-  const paths = [];
-
-  for (const locale of locales) {
-    // Obtener productos para este idioma
-    const products = await getAllProducts(locale);
-    console.log(`Encontrados ${products.length} productos para idioma ${locale}`);
-    
-    // Para cada producto, crear una ruta
-    for (const product of products) {
-      paths.push({
-        params: { lang: locale, productId: product.id },
-        props: { product, currentLang: locale }
-      });
-    }
-  }
-
-  console.log(`Generadas ${paths.length} rutas de productos en español`);
-  return paths;
-}
-
-const { product, currentLang } = Astro.props;
 const { lang, productId } = Astro.params;
 
-// Establecer el idioma para las traducciones
+if (!lang || !productId) {
+  return Astro.redirect('/es');
+}
+
 setLocale(lang as Locale);
+
+const product = await getProductBySlug(productId, lang);
+
+if (!product) {
+  return Astro.redirect(`/${lang}/404`);
+}
 
 // Usar los colores específicos del producto para el encabezado
 const specialBackgrounds = ['#FDE820', '#BEDE89'];
@@ -47,5 +31,5 @@ const headerColors = {
 ---
 
 <MainLayout title={product.metaTitle || product.name} description={product.metaDescription} headerColors={headerColors}>
-  <ProductDetail currentLang={currentLang} productId={productId} />
+  <ProductDetail currentLang={lang as Locale} productId={productId} />
 </MainLayout>

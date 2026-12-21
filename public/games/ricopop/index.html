@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta name="robots" content="noindex, follow">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#3a1016" />
+  <meta name="description" content="Taqueritos games" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Ricopop</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="preload" href="./assets/fonts/chakra-petch-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="./style.css?v=taqueritos-empaques-1" />
+</head>
+<body>
+  <!-- Carregando (aparece antes de qualquer script) -->
+  <div id="loader" role="progressbar" aria-label="Cargando" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+    <div class="ld-gem" aria-hidden="true"><i></i></div>
+    <img class="ld-logo" src="./assets/branding/taqueritos-logo.png?v=taqueritos-20261121-7" width="1920" height="1080" alt="" aria-hidden="true" fetchpriority="high" />
+    <div class="ld-bar" aria-hidden="true"><i id="ld-fill"></i></div>
+  </div>
+  <canvas id="game" aria-label="Ricopop"></canvas>
+
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-pause" viewBox="0 0 24 24"><path d="M7.1 4L8.9 4L10.4 5.5L10.4 18.5L8.9 20L7.1 20L5.6 18.5L5.6 5.5ZM15.1 4L16.9 4L18.4 5.5L18.4 18.5L16.9 20L15.1 20L13.6 18.5L13.6 5.5Z" fill="currentColor"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7.2 5.2L8.56 4.44L19.35 11.11L19.35 12.89L8.56 19.56L7.2 18.8Z" fill="currentColor"/></symbol>
+      <symbol id="i-retry" viewBox="0 0 24 24"><path d="M19.2 11.12L19.2 15.88L14.98 20.1L9.02 20.1L4.8 15.88L4.8 9.92L9.02 5.7L13.2 5.7" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="miter" stroke-linecap="butt"/><path d="M12.6 2.1L17.83 5.24L17.83 6.16L12.6 9.3Z" fill="currentColor"/></symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4.9 2.9L8.6 2.9L10.6 4.9L10.6 8.6L8.6 10.6L4.9 10.6L2.9 8.6L2.9 4.9ZM15.4 2.9L19.1 2.9L21.1 4.9L21.1 8.6L19.1 10.6L15.4 10.6L13.4 8.6L13.4 4.9ZM4.9 13.4L8.6 13.4L10.6 15.4L10.6 19.1L8.6 21.1L4.9 21.1L2.9 19.1L2.9 15.4Z" fill="currentColor"/><path d="M15.4 13.4L19.1 13.4L21.1 15.4L21.1 19.1L19.1 21.1L15.4 21.1L13.4 19.1L13.4 15.4Z" fill="currentColor" opacity=".5"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M2.3 11.6L10.8 3.3L13.2 3.3L21.7 11.6L19.6 11.6L19.6 19.6L18.2 21L14.3 21L14.3 16.4L13.1 15.2L10.9 15.2L9.7 16.4L9.7 21L5.8 21L4.4 19.6L4.4 11.6Z" fill="currentColor"/></symbol>
+      <symbol id="i-wave" viewBox="0 0 24 24"><path d="M4.5 3h15l1 1v3l-1 1h-15l-1-1V4z" fill="currentColor" opacity=".55"/><path d="M10 10h4v4h4.2L12 21l-6.2-7H10z" fill="currentColor"/></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M6 3L18 3L18 8.4L13.6 12.8L10.4 12.8L6 8.4ZM10.6 12L13.4 12L13.4 16.6L10.6 16.6ZM8 16.6L16 16.6L17.4 18L17.4 19.8L16 21.2L8 21.2L6.6 19.8L6.6 18Z" fill="currentColor" opacity=".5"/><path d="M6 3L12 3L12 12.8L10.4 12.8L6 8.4ZM10.6 12L12 12L12 16.6L10.6 16.6ZM8 16.6L12 16.6L12 21.2L8 21.2L6.6 19.8L6.6 18Z" fill="currentColor"/><path d="M6.2 5.4H3.4V8.2L6.6 11.4M17.8 5.4H20.6V8.2L17.4 11.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter" stroke-linecap="butt"/></symbol>
+      <symbol id="i-skin" viewBox="0 0 24 24"><path d="M17.12 13.95L8.71 20.53L7.72 19.54L14.29 11.12ZM15.28 12.11L3.62 21.37L2.63 20.38L11.89 8.72ZM12.88 9.71L4.46 16.28L3.47 15.29L10.05 6.88Z" fill="currentColor" opacity=".5"/><path d="M9.3 9a5.7 5.7 0 1 0 11.4 0a5.7 5.7 0 1 0 -11.4 0Z" fill="currentColor" opacity=".5"/><path d="M9.65 8.1a4.45 4.45 0 1 0 8.9 0a4.45 4.45 0 1 0 -8.9 0Z" fill="currentColor"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><path d="M10.1 4.7L10.1 2.5L10.8 1.8L13.2 1.8L13.9 2.5L13.9 4.7L15.02 4.7L15.82 5.49L17.37 3.94L18.36 3.94L20.06 5.64L20.06 6.63L18.51 8.18L19.3 8.98L19.3 10.1L21.5 10.1L22.2 10.8L22.2 13.2L21.5 13.9L19.3 13.9L19.3 15.02L18.51 15.82L20.06 17.37L20.06 18.36L18.36 20.06L17.37 20.06L15.82 18.51L15.02 19.3L13.9 19.3L13.9 21.5L13.2 22.2L10.8 22.2L10.1 21.5L10.1 19.3L8.98 19.3L8.18 18.51L6.63 20.06L5.64 20.06L3.94 18.36L3.94 17.37L5.49 15.82L4.7 15.02L4.7 13.9L2.5 13.9L1.8 13.2L1.8 10.8L2.5 10.1L4.7 10.1L4.7 8.98L5.49 8.18L3.94 6.63L3.94 5.64L5.64 3.94L6.63 3.94L8.18 5.49L8.98 4.7ZM10.72 8.9L13.28 8.9L15.1 10.72L15.1 13.28L13.28 15.1L10.72 15.1L8.9 13.28L8.9 10.72Z" fill="currentColor" fill-rule="evenodd"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.3"/><path d="M12 3L15.4 7.2L15.4 16.8L12 21L8.6 16.8L8.6 7.2Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="bevel" stroke-linecap="butt"/><path d="M3 12H21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter" stroke-linecap="butt"/></symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4.2 10L4.2 6.6L6.6 4.2L10 4.2M19.8 10L19.8 6.6L17.4 4.2L14 4.2M4.2 14L4.2 17.4L6.6 19.8L10 19.8M19.8 14L19.8 17.4L17.4 19.8L14 19.8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="miter" stroke-linecap="butt"/></symbol>
+      <symbol id="i-compress" viewBox="0 0 24 24"><path d="M9.6 3.4L9.6 7.2L7.2 9.6L3.4 9.6M14.4 3.4L14.4 7.2L16.8 9.6L20.6 9.6M9.6 20.6L9.6 16.8L7.2 14.4L3.4 14.4M14.4 20.6L14.4 16.8L16.8 14.4L20.6 14.4" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="miter" stroke-linecap="butt"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><path d="M8.1 10.6V7.4L10.6 4.9H13.4L15.9 7.4V10.6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="miter" stroke-linecap="butt"/><path d="M6.4 10L17.6 10L19.6 12L19.6 19.4L17.6 21.4L6.4 21.4L4.4 19.4L4.4 12ZM10.7 13.4L11.5 12.6L12.5 12.6L13.3 13.4L13.3 14.8L12.8 15.3L12.8 18.2L11.2 18.2L11.2 15.3L10.7 14.8Z" fill="currentColor" fill-rule="evenodd"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12.87 3.46L14.42 9.14A0.5 0.5 0 0 0 14.93 9.5L20.8 9.23A0.9 0.9 0 0 1 21.34 10.88L16.42 14.11A0.5 0.5 0 0 0 16.23 14.7L18.31 20.21A0.9 0.9 0 0 1 16.9 21.23L12.31 17.55A0.5 0.5 0 0 0 11.69 17.55L7.1 21.23A0.9 0.9 0 0 1 5.69 20.21L7.77 14.7A0.5 0.5 0 0 0 7.58 14.11L2.66 10.88A0.9 0.9 0 0 1 3.2 9.23L9.07 9.5A0.5 0.5 0 0 0 9.58 9.14L11.13 3.46A0.9 0.9 0 0 1 12.87 3.46Z" fill="currentColor"/></symbol>
+      <symbol id="i-tip" viewBox="0 0 24 24"><path d="M12 2.2l2.5 6.9 7.3 2.9-7.3 2.9L12 21.8l-2.5-6.9-7.3-2.9 7.3-2.9z" fill="currentColor"/></symbol>
+      <symbol id="i-star-f" viewBox="0 0 24 24"><clipPath id="i-star-f-clip"><path d="M13.06 2.22L14.67 8.28A0.6 0.6 0 0 0 15.28 8.73L21.54 8.38A1.1 1.1 0 0 1 22.2 10.4L16.93 13.8A0.6 0.6 0 0 0 16.69 14.52L18.96 20.37A1.1 1.1 0 0 1 17.24 21.62L12.38 17.66A0.6 0.6 0 0 0 11.62 17.66L6.76 21.62A1.1 1.1 0 0 1 5.04 20.37L7.31 14.52A0.6 0.6 0 0 0 7.07 13.8L1.8 10.4A1.1 1.1 0 0 1 2.46 8.38L8.72 8.73A0.6 0.6 0 0 0 9.33 8.28L10.94 2.22A1.1 1.1 0 0 1 13.06 2.22Z"/></clipPath><path d="M13.06 2.22L14.67 8.28A0.6 0.6 0 0 0 15.28 8.73L21.54 8.38A1.1 1.1 0 0 1 22.2 10.4L16.93 13.8A0.6 0.6 0 0 0 16.69 14.52L18.96 20.37A1.1 1.1 0 0 1 17.24 21.62L12.38 17.66A0.6 0.6 0 0 0 11.62 17.66L6.76 21.62A1.1 1.1 0 0 1 5.04 20.37L7.31 14.52A0.6 0.6 0 0 0 7.07 13.8L1.8 10.4A1.1 1.1 0 0 1 2.46 8.38L8.72 8.73A0.6 0.6 0 0 0 9.33 8.28L10.94 2.22A1.1 1.1 0 0 1 13.06 2.22Z" fill="var(--sf-of, var(--sf-o, #6b3a00))" stroke="var(--sf-o, #6b3a00)" stroke-width="1.6" stroke-linejoin="round"/><g clip-path="url(#i-star-f-clip)"><path d="M12 12.6L9.21 8.76L12 -1.8ZM12 12.6L14.79 8.76L25.7 8.15ZM12 12.6L16.52 14.07L20.47 24.25ZM12 12.6L12 17.35L3.53 24.25ZM12 12.6L7.48 14.07L-1.7 8.15Z" fill="var(--sf-l, #fff1b0)"/><path d="M12 12.6L12 -1.8L14.79 8.76ZM12 12.6L25.7 8.15L16.52 14.07ZM12 12.6L20.47 24.25L12 17.35ZM12 12.6L3.53 24.25L7.48 14.07ZM12 12.6L-1.7 8.15L9.21 8.76Z" fill="var(--sf-d, #f5a623)"/><path d="M12 12.6L9.21 8.76L12 -1.8Z" fill="var(--sf-h, rgba(255,255,255,0.45))"/></g></symbol>
+      <symbol id="i-gem" viewBox="0 0 24 24"><path d="M5.6 2.4L18.4 2.4L21.6 5.6L21.6 18.4L18.4 21.6L5.6 21.6L2.4 18.4L2.4 5.6Z" fill="currentColor" opacity=".5"/><path d="M8.67 7.01L15.33 7.01L16.99 8.67L16.99 15.33L15.33 16.99L8.67 16.99L7.01 15.33L7.01 8.67Z" fill="currentColor"/><path d="M2.4 17.38L2.4 6.62L5.41 9.03L5.41 14.97ZM2.97 5.03L5.03 2.97L7.44 5.98L5.98 7.44ZM6.62 2.4L17.38 2.4L14.97 5.41L9.03 5.41Z" fill="currentColor"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M9.93 2.74L10.8 2.2L16.8 2.2L17.14 2.74L13.9 9.4L18.6 9.4L18.81 9.86L8.98 21.51L8.62 21.33L10.7 13L5.4 13L5.07 12.46Z" fill="currentColor" opacity=".5"/><path d="M9.93 2.74L10.8 2.2L13.8 2.2L8.67 21.35L8.62 21.33L10.7 13L5.4 13L5.07 12.46Z" fill="currentColor"/></symbol>
+      <symbol id="i-fast" viewBox="0 0 24 24"><path d="M3.4 6.6L4.37 6.11L11.35 11.23L11.35 12.77L4.37 17.89L3.4 17.4Z" fill="currentColor" style="opacity: var(--chev1, .5)"/><path d="M12.4 6.6L13.37 6.11L20.35 11.23L20.35 12.77L13.37 17.89L12.4 17.4Z" fill="currentColor"/></symbol>
+      <symbol id="i-collect" viewBox="0 0 24 24"><path d="M2.9 6.4a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0ZM16.9 6.4a2.1 2.1 0 1 0 4.2 0a2.1 2.1 0 1 0 -4.2 0ZM10.4 2.6L13.6 2.6L13.6 8.2L16.6 8.2L12 12.8L7.4 8.2L10.4 8.2ZM3 21L3 18.6L7.6 14L16.4 14L21 18.6L21 21Z" fill="currentColor"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M5.4 5.4 18.6 18.6M18.6 5.4 5.4 18.6" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="miter" stroke-linecap="butt"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.4 12.4 9.6 17.6 19.8 7.4" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="bevel" stroke-linecap="butt"/></symbol>
+      <symbol id="i-ad" viewBox="0 0 24 24"><path d="M4.2 3.6L19.8 3.6L22 5.8L22 15.4L19.8 17.6L4.2 17.6L2 15.4L2 5.8ZM10 8.1L10.61 7.74L15.1 10.21L15.1 10.99L10.61 13.46L10 13.1Z" fill="currentColor" fill-rule="evenodd"/><path d="M8.3 19L15.7 19L16.5 19.8L16.5 20.4L15.7 21.2L8.3 21.2L7.5 20.4L7.5 19.8Z" fill="currentColor" opacity=".5"/></symbol>
+      <symbol id="i-tap" viewBox="0 0 24 24"><path d="M6.2 11L6.2 7.8L8.6 5.4L12.4 5.4L14.8 7.8L14.8 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="miter" stroke-linecap="butt" opacity=".5"/><path d="M8.8 10L9.8 9L11.2 9L12.2 10L12.2 12.8L17.8 13.6L18.8 14.6L18.8 19L16.4 21.4L10.4 21.4L5.6 16.6L5.6 15L6.6 14L8.8 15.6Z" fill="currentColor"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M2.4 11L21.6 2.6L14.4 21.6L11.2 13.6Z" fill="currentColor" opacity=".5"/><path d="M2.4 11L21.6 2.6L11.2 13.6Z" fill="currentColor"/></symbol>
+      <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 9h4.2L12.5 4.5v15L7.2 15H3z" fill="currentColor"/><path d="M15.6 8.6l1.6-1.6a7 7 0 0 1 0 10l-1.6-1.6a4.7 4.7 0 0 0 0-6.8z" fill="currentColor" opacity=".55"/><path d="M18.4 5.8 20 4.2a11 11 0 0 1 0 15.6l-1.6-1.6a8.7 8.7 0 0 0 0-12.4z" fill="currentColor"/></symbol>
+      <symbol id="i-mute" viewBox="0 0 24 24"><path d="M3 9h4.2L12.5 4.5v15L7.2 15H3z" fill="currentColor"/><path d="m15.5 9 6 6M21.5 9l-6 6" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- HUD da fase -->
+  <div id="hud" class="hud" hidden>
+    <!-- painel A: no celular, a barra de cima (um painel so, com divisorias); no computador, o cartao da esquerda -->
+    <div id="hud-a" class="hud-panel a gp">
+      <div class="hud-btns">
+        <button id="btn-pause" class="hud-btn" type="button" data-i18n-aria="paused"><svg><use href="#i-pause"/></svg></button>
+        <button id="btn-hud-settings" class="hud-btn" type="button" data-i18n-aria="settings"><svg><use href="#i-gear"/></svg></button>
+      </div>
+      <div class="hud-level">
+        <span class="lvl-badge" aria-hidden="true"><b id="hud-num">1</b></span>
+        <span class="lvl-text"><small class="lvl-cap" id="hud-cap"></small><span class="hud-name" id="hud-name"></span></span>
+      </div>
+      <p class="hud-hint" id="hud-hint"><svg><use href="#i-tip"/></svg><span></span></p>
+      <div class="hud-stats">
+        <div class="hud-stat alive" id="hud-alive">
+          <span class="gem-ring" aria-hidden="true"><svg class="ring" viewBox="0 0 40 40"><circle class="track" cx="20" cy="20" r="17"/><circle class="fill" cx="20" cy="20" r="17"/></svg><span class="gem"></span><svg class="done"><use href="#i-check"/></svg></span>
+          <span class="txt"><small class="lbl" data-i18n="crystalsLeft"></small><b>0</b></span>
+          <span class="bar" aria-hidden="true"><i></i></span>
+          <em class="waves" id="hud-waves" hidden><svg aria-hidden="true"><use href="#i-wave"/></svg><b>0</b></em>
+        </div>
+        <div class="hud-chapter" id="hud-chapter" aria-hidden="true"></div>
+        <div class="hud-foot well">
+          <div class="hud-stat score" id="hud-score"><small class="lbl" data-i18n="score"></small><b>0</b></div>
+          <div class="hud-stat best" id="hud-best"><svg><use href="#i-trophy"/></svg><small class="lbl" data-i18n="best"></small><em class="nb" data-i18n="newBest"></em><b>-</b></div>
+        </div>
+      </div>
+    </div>
+    <!-- painel B: no celular, a barra de baixo (Pulso, rajada, velocidade); no computador, o cartao da direita -->
+    <div id="hud-b" class="hud-panel b gp">
+      <i class="well foot-well" aria-hidden="true"></i>
+      <div class="slot slot-l">
+        <button id="btn-pulse" class="pulse-btn" type="button" hidden>
+          <span class="orb" aria-hidden="true"><svg class="pulse-ring" viewBox="0 0 48 48"></svg><svg class="pulse-icon"><use href="#i-bolt"/></svg><svg class="pulse-lock"><use href="#i-lock"/></svg></span>
+          <span class="pulse-label" data-i18n="pulse"></span>
+        </button>
+      </div>
+      <div class="slot slot-c">
+        <div class="volley-info gp" id="volley-info">
+          <div class="vi-main">
+            <span id="hud-volley"></span>
+            <span class="star-meter" id="star-meter" aria-hidden="true"><svg class="sm"><use href="#i-star-f"/></svg><svg class="sm"><use href="#i-star-f"/></svg><svg class="sm"><use href="#i-star-f"/></svg></span>
+            <small id="hud-par"></small>
+          </div>
+          <p class="vi-hint" id="vi-hint"></p>
+          <span class="star-legend" id="star-legend" aria-hidden="true"></span>
+        </div>
+        <button id="btn-end" class="pill end" type="button" hidden><svg><use href="#i-collect"/></svg><span><b data-i18n="endShot"></b><small data-i18n="endShotSub"></small></span></button>
+      </div>
+      <div class="hud-brand">
+        <canvas id="hud-logo" aria-label="Leveléate con Taqueritos"></canvas>
+      </div>
+      <div class="slot slot-r hud-actions">
+        <button id="btn-speed" class="speed-btn gp" type="button" aria-pressed="false"><svg><use href="#i-fast"/></svg><b id="speed-label">1×</b><small class="auto-tag" data-i18n="auto"></small></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Titulo (com "toque para comecar") -->
+  <section id="scr-title" class="screen title splash">
+    <div class="title-wrap">
+      <div class="logo-scrim" aria-hidden="true"></div>
+      <canvas id="logo" class="logo" aria-label="Leveléate con Taqueritos"></canvas>
+      <p class="tagline" data-i18n="tagline"></p>
+      <button id="tap-start" class="tap-start" type="button"><svg><use href="#i-tap"/></svg><span data-i18n="tapToStart"></span></button>
+      <div class="title-actions">
+        <button id="btn-play" class="btn primary big" type="button"><svg><use href="#i-play"/></svg><span id="play-label" data-i18n="play"></span></button>
+        <div class="title-row">
+          <button id="btn-levels" class="btn" type="button"><svg><use href="#i-grid"/></svg><span data-i18n="levels"></span></button>
+          <button id="btn-skins" class="btn" type="button"><svg><use href="#i-skin"/></svg><span data-i18n="skins"></span></button>
+          <button id="btn-rank" class="btn" type="button"><svg><use href="#i-trophy"/></svg><span data-i18n="ranking"></span></button>
+        </div>
+        <div class="title-meta"><svg><use href="#i-star"/></svg><span id="title-stars">0</span><span class="sep"></span><svg class="tr"><use href="#i-trophy"/></svg><span id="title-score">0</span></div>
+      </div>
+    </div>
+    <div class="corner-tools">
+      <button class="icon-btn" data-open-settings type="button" data-i18n-aria="settings"><svg><use href="#i-gear"/></svg></button>
+      <button class="icon-btn" data-fullscreen type="button" data-i18n-aria="fullscreen" hidden><svg><use href="#i-expand"/></svg></button>
+      <label class="lang-pick"><svg><use href="#i-globe"/></svg><select data-lang-select data-i18n-aria="language"></select></label>
+    </div>
+  </section>
+
+  <!-- Fases -->
+  <section id="scr-levels" class="screen sheet" hidden>
+    <div class="sheet-head">
+      <button class="icon-btn" data-back type="button" data-i18n-aria="back"><svg><use href="#i-close"/></svg></button>
+      <h2 data-i18n="levels"></h2>
+      <div class="sheet-stars"><svg><use href="#i-star"/></svg><span id="levels-stars">0</span></div>
+    </div>
+    <div id="level-grid" class="level-grid"></div>
+  </section>
+
+  <!-- Visuais -->
+  <section id="scr-skins" class="screen sheet" hidden>
+    <div class="sheet-head">
+      <button class="icon-btn" data-back type="button" data-i18n-aria="back"><svg><use href="#i-close"/></svg></button>
+      <h2 data-i18n="skins"></h2>
+      <div class="sheet-stars"><svg><use href="#i-star"/></svg><span id="skins-stars">0</span></div>
+    </div>
+    <div id="skin-grid" class="skin-grid"></div>
+  </section>
+
+  <!-- Pausa -->
+  <section id="scr-pause" class="screen modal" hidden>
+    <div class="card">
+      <h2 data-i18n="paused"></h2>
+      <button id="btn-resume" class="btn primary big" type="button"><svg><use href="#i-play"/></svg><span data-i18n="resume"></span></button>
+      <div class="row">
+        <button id="btn-restart" class="btn" type="button"><svg><use href="#i-retry"/></svg><span data-i18n="restart"></span></button>
+        <button id="btn-pause-levels" class="btn" type="button"><svg><use href="#i-grid"/></svg><span data-i18n="levels"></span></button>
+      </div>
+      <div class="toggle-row">
+        <button class="icon-btn" data-open-settings type="button" data-i18n-aria="settings"><svg><use href="#i-gear"/></svg></button>
+        <button class="icon-btn" data-fullscreen type="button" data-i18n-aria="fullscreen" hidden><svg><use href="#i-expand"/></svg></button>
+        <button id="btn-pause-home" class="icon-btn" type="button" data-i18n-aria="menu"><svg><use href="#i-home"/></svg></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Resultado -->
+  <section id="scr-results" class="screen modal" hidden>
+    <div class="card results">
+      <canvas id="res-rico" class="res-rico" aria-hidden="true"></canvas>
+      <canvas id="res-logo" class="res-logo" role="img" aria-label="Leveléate con Taqueritos" hidden></canvas>
+      <h2 id="res-title"></h2>
+      <p id="res-sub" class="sub"></p>
+      <div id="res-stars" class="res-stars">
+        <span class="slot s1"><svg class="bg"><use href="#i-star"/></svg><svg class="star"><use href="#i-star-f"/></svg></span><span class="slot s2"><svg class="bg"><use href="#i-star"/></svg><svg class="star"><use href="#i-star-f"/></svg></span><span class="slot s3"><svg class="bg"><use href="#i-star"/></svg><svg class="star"><use href="#i-star-f"/></svg></span>
+      </div>
+      <div class="res-score"><span id="res-score">0</span><div class="res-chips"><small id="res-best"></small><button id="res-rank" class="rank-chip" type="button" hidden><svg><use href="#i-trophy"/></svg><span></span><i aria-hidden="true">›</i></button></div></div>
+      <div class="res-stats">
+        <div><small data-i18n="volleys"></small><b id="res-volleys">0</b></div>
+        <div><small data-i18n="bestCombo"></small><b id="res-combo">0</b></div>
+        <div><small id="res-par-label" data-i18n="parLabel"></small><b id="res-par"></b></div>
+      </div>
+      <div id="res-skin" class="res-skin" hidden><span class="nm"></span><div class="bar"><i></i></div><b></b></div>
+      <div id="res-unlock" class="unlock-note" hidden></div>
+      <button id="btn-continue" class="btn primary big shine continue" type="button" hidden><span class="chip"><svg><use href="#i-play"/></svg><span data-i18n="ad"></span></span><span data-i18n="continueAd"></span></button>
+      <button id="btn-next" class="btn primary big shine" type="button"><svg><use href="#i-play"/></svg><span data-i18n="next"></span></button>
+      <div class="row">
+        <button id="btn-retry" class="btn" type="button"><svg><use href="#i-retry"/></svg><span data-i18n="retry"></span></button>
+        <button id="btn-res-levels" class="btn" type="button"><svg><use href="#i-grid"/></svg><span data-i18n="levels"></span></button>
+      </div>
+      <p id="res-note" class="res-note" hidden></p>
+    </div>
+  </section>
+
+  <!-- Ranking -->
+  <section id="scr-rank" class="screen modal" hidden>
+    <div class="card rank-card">
+      <div class="card-head">
+        <h2 id="rank-title" data-i18n="ranking"></h2>
+        <button id="btn-rank-close" class="icon-btn" type="button" data-i18n-aria="close"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <div id="final-block" class="final-block" hidden>
+        <p class="final-sub"><svg><use href="#i-trophy"/></svg><span id="final-sub"></span></p>
+        <div class="final-stats">
+          <div class="fs"><small data-i18n="totalScore"></small><b id="final-total">0</b></div>
+          <div class="fs"><small data-i18n="stars"></small><b><svg><use href="#i-star-f"/></svg><span id="final-stars">0</span></b></div>
+        </div>
+      </div>
+      <form id="nick-form" class="nick-form" autocomplete="off">
+        <label for="nick-input" data-i18n="nickname"></label>
+        <div class="nick-row">
+          <input id="nick-input" maxlength="12" data-i18n-ph="nickPh" enterkeyhint="done" />
+          <button id="btn-nick" class="btn small primary" type="submit"><svg><use href="#i-check"/></svg><span data-i18n="save"></span></button>
+        </div>
+        <p id="nick-status" class="nick-status" aria-live="polite"></p>
+      </form>
+      <div class="tabs" role="tablist">
+        <button class="tab on" data-period="day" type="button" data-i18n="today"></button>
+        <button class="tab" data-period="month" type="button" data-i18n="month"></button>
+        <button class="tab" data-period="all" type="button" data-i18n="allTime"></button>
+      </div>
+      <ol id="rank-list" class="rank-list"></ol>
+      <p id="rank-you" class="rank-you" hidden></p>
+      <p class="rank-note" data-i18n="rankTotal"></p>
+    </div>
+  </section>
+
+  <!-- Ajustes -->
+  <section id="scr-settings" class="screen modal" hidden>
+    <div class="card settings">
+      <div class="card-head">
+        <h2 data-i18n="settings"></h2>
+        <button id="btn-settings-close" class="icon-btn" type="button" data-i18n-aria="close"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <div class="slider"><button class="mute" type="button" data-mute="music" data-i18n-aria="mute"><svg><use href="#i-sound"/></svg></button><label for="vol-music" data-i18n="music"></label><input id="vol-music" type="range" min="0" max="100" step="5" data-vol="music" /><output data-out="music"></output></div>
+      <div class="slider"><button class="mute" type="button" data-mute="sfx" data-i18n-aria="mute"><svg><use href="#i-sound"/></svg></button><label for="vol-sfx" data-i18n="effects"></label><input id="vol-sfx" type="range" min="0" max="100" step="5" data-vol="sfx" /><output data-out="sfx"></output></div>
+      <div class="slider"><button class="mute" type="button" data-mute="voice" data-i18n-aria="mute"><svg><use href="#i-sound"/></svg></button><label for="vol-voice" data-i18n="voice"></label><input id="vol-voice" type="range" min="0" max="100" step="5" data-vol="voice" /><output data-out="voice"></output></div>
+      <label class="check"><input type="checkbox" data-setting="reduced" /><span data-i18n="reducedMotion"></span></label>
+      <label class="check"><input type="checkbox" data-setting="haptics" /><span data-i18n="haptics"></span></label>
+      <label class="check"><input type="checkbox" data-setting="post" /><span data-i18n="postFx"></span></label>
+      <label class="check"><input type="checkbox" data-setting="symbols" /><span data-i18n="symbols"></span></label>
+      <label class="select"><span data-i18n="language"></span><select data-lang-select data-i18n-aria="language"></select></label>
+      <details class="privacy"><summary data-i18n="privacy"></summary><p data-i18n="privacyText"></p></details>
+    </div>
+  </section>
+
+  <!-- Anuncio simulado (?platform=fake / localhost) -->
+  <div id="adcover" class="adcover">
+    <div class="ad-box">
+      <b data-i18n="ad"></b> <span data-ad-kind></span>
+      <div class="ad-count" data-ad-count>3</div>
+      <div data-ad-actions hidden>
+        <button data-ad-reward type="button" class="btn small primary">Reward</button>
+        <button data-ad-skip type="button" class="btn small">Skip</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- celular deitado: a arena fica pequena demais; pede para virar (o jogo pausa) -->
+  <div id="rotate" class="rotate" role="alert">
+    <canvas id="rot-rico" class="rot-rico" aria-hidden="true"></canvas>
+    <span class="rot-anim" aria-hidden="true">
+      <svg class="rot-arrow" viewBox="0 0 96 96"><path d="M20 58 A30 30 0 0 1 58 20" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M52 12 L62 20 L51 27" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <svg class="rot-phone" viewBox="0 0 48 48"><rect x="15" y="5" width="18" height="38" rx="3.5" fill="rgba(127,233,255,0.12)" stroke="currentColor" stroke-width="2.6"/><rect x="21" y="9" width="6" height="1.8" rx=".9" fill="currentColor"/><circle cx="24" cy="38" r="1.6" fill="currentColor"/></svg>
+    </span>
+    <p data-i18n="rotate"></p>
+  </div>
+  <div id="wipe" aria-hidden="true"></div>
+  <div id="toast" class="toast" aria-live="polite"></div>
+  <div id="safe-probe" aria-hidden="true"></div>
+
+  <script src="./ricopop.config.js?v=taqueritos-20261121-7"></script>
+  <script type="module" src="./src/main.js?v=taqueritos-puntos-1"></script>
+</body>
+</html>
