@@ -2,6 +2,7 @@ import { cmsConfig } from './config';
 
 const CMS_URL = cmsConfig.url;
 const CMS_TOKEN = cmsConfig.token;
+const CMS_ENVIRONMENT = (import.meta.env.PUBLIC_CMS_ENVIRONMENT as string | undefined)?.trim();
 
 export const cmsClient = {
   async get<T>(endpoint: string, params: Record<string, string | number | boolean> = {}): Promise<T> {
@@ -19,15 +20,18 @@ export const cmsClient = {
         .map(([key, value]) => [key, String(value)])
     ).toString();
 
-    const headers: Record<string, string> = {
-      Authorization: `Bearer ${CMS_TOKEN}`,
-      'Content-Type': 'application/json',
-    };
-    if (cmsConfig.environment) {
-      headers['X-CMS-Environment'] = cmsConfig.environment;
-    }
-
-    const response = await fetch(url.toString(), { headers });
+    const response = await fetch(url.toString(), {
+      headers: {
+        Authorization: `Bearer ${CMS_TOKEN}`,
+        'Content-Type': 'application/json',
+        ...(CMS_ENVIRONMENT
+          ? {
+              'X-CMS-Environment': CMS_ENVIRONMENT,
+              ...(cmsConfig.siteId ? { 'X-CMS-Site': cmsConfig.siteId } : {}),
+            }
+          : {}),
+      },
+    });
 
     if (!response.ok) {
       throw new Error(`CMS Error ${response.status}: ${response.statusText} (${cleanEndpoint})`);
