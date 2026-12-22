@@ -154,7 +154,7 @@
     },
     {
       "id": 20,
-      "titulo": "Super Dragon",
+      "titulo": "Super Dragón",
       "enlace": "/games/super/index.html",
       "descripcion": "Ayuda a Super Dragon a recolectar el mayor numero de monedas evitando las piedras",
       "imagen": "https://snack.yummiespromociones.com/SnacksyummiesAssets/juego-superdragon2.png",
@@ -162,7 +162,7 @@
     },
     {
       "id": 21,
-      "titulo": "Super Taquerito Coins",
+      "titulo": "Super Taquerito Bros",
       "enlace": "/games/taqueritobros/index.html",
       "descripcion": "Un juego de aventura y plataformas donde deberas esquivar o derrotar a los enemigos hasta llegar a la meta",
       "imagen": "https://snack.yummiespromociones.com/SnacksyummiesAssets/coins-prev.webp",
