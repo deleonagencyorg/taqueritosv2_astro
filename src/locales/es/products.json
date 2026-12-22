@@ -23,7 +23,7 @@
     }
   ],
   "items": [
-        {
+    {
       "id": "taqueritos-lava",
       "name": "Taqueritos Lava",
       "name_description": "Taqueritos Lava",
@@ -52,7 +52,7 @@
         "180gr"
       ],
       "nutrition": {
-        "description": "Tototopos de Maíz Enrollados con extra picante",
+        "description": "Totopos de Maíz Enrollados con extra picante",
         "servingSize": "28g",
         "servingsPerContainer": "1.21",
         "calories": "600 KJ (140 Kcal)",
@@ -105,7 +105,7 @@
         "34gr"
       ],
       "nutrition": {
-        "description": "Tototopos de Maíz Enrollados con sabor a Bufalo Ranch ",
+        "description": "Totopos de Maíz Enrollados con sabor a Bufalo Ranch ",
         "servingSize": "28g",
         "servingsPerContainer": "1.21",
         "calories": "600 KJ (140 Kcal)",
@@ -158,10 +158,10 @@
         "34gr"
       ],
       "nutrition": {
-        "description": "Tototopos de Maíz Enrollados con sabor a chile limon ",
+        "description": "Totopos de Maíz Enrollados con sabor a chile limón ",
         "servingSize": "28g",
         "servingsPerContainer": "1,21",
-        "calories": "600 cal (140 Kcal )",
+        "calories": "600 cal (140 Kcal)",
         "fatEnergy": "250KJ (60 Kcal)",
         "cholesterol": "0mg - 0%",
         "totalCarbs": "18g - 7%",
@@ -212,10 +212,10 @@
         "34gr"
       ],
       "nutrition": {
-        "description": "Tototopos de Maíz Enrollados con sabor a chile especies y  limon ",
+        "description": "Totopos de Maíz Enrollados con sabor a chile, especias y limón ",
         "servingSize": "28g",
         "servingsPerContainer": "1.21",
-        "calories": "600 cal (140 Kcal )",
+        "calories": "600 cal (140 Kcal)",
         "fatEnergy": "250KJ (60 Kcal)",
         "cholesterol": "0mg - 0%",
         "totalCarbs": "18g - 7%",
@@ -266,10 +266,10 @@
         "14gr"
       ],
       "nutrition": {
-        "description": "Tototopos de Maíz Enrollados con sabor a chile toreado ",
+        "description": "Totopos de Maíz Enrollados con sabor a chile toreado ",
         "servingSize": "28g",
         "servingsPerContainer": "1.21",
-        "calories": "650 cal (150 Kcal )",
+        "calories": "650 cal (150 Kcal)",
         "fatEnergy": "300 KJ(70 Kcal)",
         "cholesterol": "0mg - 0%",
         "totalCarbs": "16g - 6%",
@@ -319,10 +319,10 @@
         "34gr"
       ],
       "nutrition": {
-        "description": "Tototopos de Maíz Enrollados con sabor a queso",
+        "description": "Totopos de Maíz Enrollados con sabor a queso",
         "servingSize": "28g",
         "servingsPerContainer": "1.21",
-        "calories": "650 cal (140 Kcal )",
+        "calories": "650 cal (140 Kcal)",
         "fatEnergy": "300 KJ(70 Kcal)",
         "cholesterol": "0mg - 0%",
         "totalCarbs": "17g - 6%",
@@ -335,7 +335,7 @@
         "iron": "2%",
         "calcium": "2%",
         "potassium": "1%",
-        "sodium": "135 mg - 6%%",
+        "sodium": "135 mg - 6%",
         "saturatedFatVD": "0g - 0%",
         "transFatVD": "0g - 0%",
         "totalFat": "8g - 10%",
