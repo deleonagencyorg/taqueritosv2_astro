@@ -71,8 +71,12 @@ const galleryAssets = {
 };
 const brandsAssets = {
   home: {
-    title: text(siteTexts, 'home.products.title'),
-    subtitle: text(siteTexts, 'home.products.subtitle'),
+    title: currentLang === 'en'
+      ? text(siteTexts, 'brands.home.title') || 'Discover the variety of our'
+      : text(siteTexts, 'home.products.title'),
+    subtitle: currentLang === 'en'
+      ? 'Products'
+      : text(siteTexts, 'home.products.subtitle'),
   },
 };
 const whereToBuyBrands = stockists.map((stockist) => ({ id: stockist.id, name: stockist.name, logo: stockist.icon, url: stockist.link }));

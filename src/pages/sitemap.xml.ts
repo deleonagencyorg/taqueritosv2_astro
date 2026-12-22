@@ -1,7 +1,6 @@
 import type { APIRoute } from 'astro';
 import { getAllProducts } from '../services/api/products';
 import { getAllRecipes } from '../services/api/recipes';
-import { getBlogPosts } from '../services/api/news';
 
 const SITE = 'https://www.taqueritos.com';
 
@@ -31,13 +30,11 @@ function normalizePath(path: string): string {
 }
 
 export const GET: APIRoute = async () => {
-  const [productsEs, productsEn, recipesEs, recipesEn, postsEs, postsEn] = await Promise.all([
+  const [productsEs, productsEn, recipesEs, recipesEn] = await Promise.all([
     getAllProducts('es'),
     getAllProducts('en'),
     getAllRecipes('es'),
     getAllRecipes('en'),
-    getBlogPosts('es'),
-    getBlogPosts('en'),
   ]);
 
   const challengesModules = import.meta.glob('../locales/es/challenges/*.json', { eager: true }) as Record<string, any>;
@@ -52,8 +49,6 @@ export const GET: APIRoute = async () => {
     ...productsEn.map((product) => normalizePath(`/en/products/${product.id}`)),
     ...recipesEs.map((recipe) => normalizePath(`/es/recetas/${recipe.slug}`)),
     ...recipesEn.map((recipe) => normalizePath(`/en/recipes/${recipe.slug}`)),
-    ...postsEs.map((post) => normalizePath(`/es/blog/${post.slug}`)),
-    ...postsEn.map((post) => normalizePath(`/en/blog/${post.slug}`)),
     ...challengeUrls,
   ])];
 
