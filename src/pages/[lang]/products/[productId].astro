@@ -30,6 +30,6 @@ const headerColors = {
 };
 ---
 
-<MainLayout title={product.metaTitle || product.name} description={product.metaDescription} headerColors={headerColors}>
+<MainLayout title={product.metaTitle || product.name} description={product.metaDescription || product.description} headerColors={headerColors}>
   <ProductDetail currentLang={lang as Locale} productId={productId} />
 </MainLayout>

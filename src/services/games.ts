@@ -8,12 +8,7 @@ export interface NavGameItem {
   href: string;
 }
 
-export function getNavGames(menuItems: LegacyMenuItem[], locale: Locale): NavGameItem[] {
-  const cmsGames = menuItems.find((item) => item.id === 'games' || item.href === '#games')?.submenu ?? [];
-  if (cmsGames.length > 0) {
-    return cmsGames.map((game) => ({ name: game.text, href: game.href }));
-  }
-
+export function getNavGames(_menuItems: LegacyMenuItem[], locale: Locale): NavGameItem[] {
   const data = locale === 'es' ? esGames : enGames;
   return (data.games ?? []).map((game) => ({
     name: game.titulo,

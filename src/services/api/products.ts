@@ -71,6 +71,10 @@ export interface SiteProduct {
 
 function mapProduct(item: CmsProduct): SiteProduct {
   const rows = (item.nutrition?.rows ?? []).filter((row) => row.label || row.value);
+  const sizes = Array.isArray(item.sizes) ? item.sizes : [];
+  const weight = Array.isArray(item.weight) && item.weight.length > 0
+    ? item.weight
+    : sizes.map((s) => s.value).filter(Boolean);
   return {
     id: item.slug || item.id,
     name: item.name || '',
@@ -87,8 +91,8 @@ function mapProduct(item: CmsProduct): SiteProduct {
     background_image: item.backgroundImage || '',
     isnew: item.isNew === true,
     category: item.category || '',
-    sizes: Array.isArray(item.sizes) ? item.sizes : [],
-    weight: Array.isArray(item.weight) ? item.weight : [],
+    sizes,
+    weight,
     nutrition: Object.fromEntries(rows.map((row, index) => [String(index), row.value])),
     nutritionRows: rows,
     nutritionTitle: item.nutrition?.title || '',
