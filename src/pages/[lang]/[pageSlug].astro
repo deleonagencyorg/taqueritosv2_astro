@@ -44,10 +44,10 @@ let ContentComponent;
 const currentRoute = findRouteBySlug(lang, pageSlug);
   console.log('Ruta encontrada:', currentRoute?.id);
 
-// Si no se encontró la ruta, redirigir a 404
+// Si no se encontró la ruta, devolver 404 real
 if (!currentRoute) {
   console.error(`Ruta no encontrada para lang=${lang}, pageSlug=${pageSlug}`);
-  return Astro.redirect(`/${lang}/404`);
+  return new Response('Not found', { status: 404, headers: { 'content-type': 'text/plain; charset=utf-8' } });
 }
 
 // Usar import.meta.glob() para cargar el componente de contenido
