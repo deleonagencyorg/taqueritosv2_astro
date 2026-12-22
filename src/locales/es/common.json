@@ -1,7 +1,7 @@
 {
   "meta": {
     "home": {
-      "title": "Taqueritos - Disfruta tus Taqueritos en todo momento",
+      "title": "Taqueritos | Totopos de maíz enrollados – Disfruta en todo momento",
       "description": "Si de intensidad hablamos, los populares Taqueritos tienen la mezcla de sabor ideal para hacer estallar tus sentidos."
     },
     "contact": {
@@ -80,6 +80,16 @@
     "slider": [
       {
         "id": "slide1",
+        "desktop": "https://snack.yummiespromociones.com/SnacksyummiesAssets/concacaf.webp",
+        "mobile": "https://snack.yummiespromociones.com/SnacksyummiesAssets/concacaf-banner-mobile.webp",
+        "alt": "Taqueritos Concacaf",
+        "title": "",
+        "description": "",
+        "link": "",
+        "type": "banner"
+      },
+      {
+        "id": "slide2",
         "desktop": "https://snack.yummiespromociones.com/SnacksyummiesAssets/lavaslider.webp",
         "mobile": "https://snack.yummiespromociones.com/SnacksyummiesAssets/lavaslider.webp",
         "alt": "Taqueritos Lava",
@@ -96,7 +106,7 @@
         "product_cta_link": "/es/productos/taqueritos-lava"
       },
       {
-        "id": "slide2",
+        "id": "slide3",
         "desktop": "https://snack.yummiespromociones.com/SnacksyummiesAssets/fuegoslider.webp",
         "mobile": "https://snack.yummiespromociones.com/SnacksyummiesAssets/fuegoslider.webp",
         "alt": "Taqueritos",
@@ -157,10 +167,50 @@
     {
       "id": "where-buy",
       "text": "Dónde comprar",
-      "href": "/es/donde-comprar"
+      "href": "/es/contacto/"
     }
   ],
   "games": [
+    {
+      "id": "ricopop",
+      "name": "Ricopop",
+      "href": "/games/ricopop/index.html"
+    },
+    {
+      "id": "ninja-shot",
+      "name": "Ninja Shot",
+      "href": "/games/ninjashot/index.html"
+    },
+    {
+      "id": "ninja-frog",
+      "name": "La aventura de la rana ninja",
+      "href": "/games/ninjafrog/index.html"
+    },
+    {
+      "id": "christmas-furious",
+      "name": "Christmas Furious",
+      "href": "/games/navidad2026/index.html"
+    },
+    {
+      "id": "kart-stroop",
+      "name": "Kart Stroop",
+      "href": "/games/kart/index.html"
+    },
+    {
+      "id": "indiara",
+      "name": "Indiara y la calavera de oro",
+      "href": "/games/indiara/index.html"
+    },
+    {
+      "id": "dont-crash",
+      "name": "Don't Crash",
+      "href": "/games/dontcrash/index.html"
+    },
+    {
+      "id": "neon-bricks",
+      "name": "Neon Bricks",
+      "href": "/games/neonbricks/index.html"
+    },
     {
       "id": "candy-paradise",
       "name": "Candy Paradise",

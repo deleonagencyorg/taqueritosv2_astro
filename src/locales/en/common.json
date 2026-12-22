@@ -1,7 +1,7 @@
 {
   "meta": {
     "home": {
-      "title": "Taqueritos - Enjoy your Taqueritos at any moment",
+      "title": "Taqueritos | Rolled corn chips – Enjoy them anytime",
       "description": "When it comes to intensity, the popular Taqueritos have the ideal flavor mix to make your senses explode."
     },
     "contact": {
@@ -141,10 +141,50 @@
     {
       "id": "where-buy",
       "text": "Where to buy",
-      "href": "/en/where-to-buy"
+      "href": "/en/contact/"
     }
   ],
   "games": [
+    {
+      "id": "ricopop",
+      "name": "Ricopop",
+      "href": "/games/ricopop/index.html"
+    },
+    {
+      "id": "ninja-shot",
+      "name": "Ninja Shot",
+      "href": "/games/ninjashot/index.html"
+    },
+    {
+      "id": "ninja-frog",
+      "name": "La aventura de la rana ninja",
+      "href": "/games/ninjafrog/index.html"
+    },
+    {
+      "id": "christmas-furious",
+      "name": "Christmas Furious",
+      "href": "/games/navidad2026/index.html"
+    },
+    {
+      "id": "kart-stroop",
+      "name": "Kart Stroop",
+      "href": "/games/kart/index.html"
+    },
+    {
+      "id": "indiara",
+      "name": "Indiara y la calavera de oro",
+      "href": "/games/indiara/index.html"
+    },
+    {
+      "id": "dont-crash",
+      "name": "Don't Crash",
+      "href": "/games/dontcrash/index.html"
+    },
+    {
+      "id": "neon-bricks",
+      "name": "Neon Bricks",
+      "href": "/games/neonbricks/index.html"
+    },
     {
       "id": "candy-paradise",
       "name": "Candy Paradise",
