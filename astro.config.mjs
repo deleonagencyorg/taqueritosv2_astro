@@ -8,6 +8,10 @@ const SITE_URL = process.env.SITE_URL || 'https://www.taqueritos.com';
 
 export default defineConfig({
   adapter: vercel({
+    isr: {
+      expiration: 60,
+      exclude: [/^\/api\//, /^\/((es|en)\/)?gaming\/?$/],
+    },
     webAnalytics: {
       enabled: true,
     },
@@ -15,6 +19,13 @@ export default defineConfig({
   output: 'server',
   site: SITE_URL,
   trailingSlash: 'ignore',
+  vite: {
+    server: {
+      watch: {
+        ignored: ['**/public/games/**'],
+      },
+    },
+  },
   integrations: [
     react(),
     tailwind({

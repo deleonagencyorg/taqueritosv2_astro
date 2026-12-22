@@ -230,8 +230,8 @@ const isFirstSlideVideo = firstSlide.desktop?.toLowerCase().endsWith('.mp4') ||
 
                   </div>
 
-                  <!-- Overlay with text (conditional) -->
-                  {showOverlay && (slide.title || slide.subtitle) && (
+                  <!-- Overlay with text (conditional, never on product slides) -->
+                  {!isProduct && showOverlay && (slide.title || slide.subtitle) && (
                     <div class={`overlay bg-black bg-opacity-${overlayOpacity}`}>
                       <div class="text-content">
                         {slide.title && <p class={`slide-title ${textColor}`}>{slide.title}</p>}

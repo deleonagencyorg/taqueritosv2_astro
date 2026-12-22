@@ -1,35 +1,7 @@
-import esProducts from '../locales/es/products.json';
-import enProducts from '../locales/en/products.json';
+import { getAllProducts } from '../services/api/products';
+import { getAllRecipes } from '../services/api/recipes';
 
 const SITE = 'https://www.taqueritos.com';
-
-type RecipeRecord = { id?: string };
-
-const esRecipeModules = import.meta.glob('../locales/es/recipes/*.json', {
-  eager: true,
-  import: 'default',
-}) as Record<string, RecipeRecord>;
-const enRecipeModules = import.meta.glob('../locales/en/recipes/*.json', {
-  eager: true,
-  import: 'default',
-}) as Record<string, RecipeRecord>;
-
-function idsOf(items: { id?: string }[] | undefined): Set<string> {
-  return new Set((items || []).map((item) => item.id).filter((id): id is string => Boolean(id)));
-}
-
-function idsOfModules(modules: Record<string, RecipeRecord>): Set<string> {
-  return new Set(
-    Object.values(modules)
-      .map((item) => item?.id)
-      .filter((id): id is string => Boolean(id))
-  );
-}
-
-const esProductIds = idsOf((esProducts as { items?: { id?: string }[] }).items);
-const enProductIds = idsOf((enProducts as { items?: { id?: string }[] }).items);
-const esRecipeIds = idsOfModules(esRecipeModules);
-const enRecipeIds = idsOfModules(enRecipeModules);
 
 const sections: Record<string, { es?: string; en?: string }> = {
   nosotros: { es: '/es/nosotros/', en: '/en/about-us/' },
@@ -78,7 +50,7 @@ function links(esPath: string | undefined, enPath: string | undefined, currentPa
   return { canonical: absolute(canonicalPath), alternates };
 }
 
-export function getPageSeo(pathname: string): PageSeo {
+export async function getPageSeo(pathname: string): Promise<PageSeo> {
   const path = withSlash(pathname);
   const parts = path.split('/').filter(Boolean);
   const lang = parts[0] === 'en' ? 'en' : 'es';
@@ -92,16 +64,18 @@ export function getPageSeo(pathname: string): PageSeo {
 
   if (section === 'productos' || section === 'products') {
     if (!id) return links(sections.productos.es, sections.productos.en, path);
-    const esPath = esProductIds.has(id) ? `/es/productos/${id}/` : undefined;
-    const enPath = enProductIds.has(id) ? `/en/products/${id}/` : undefined;
-    return links(esPath, enPath, path);
+    const [esProducts, enProducts] = await Promise.all([getAllProducts('es'), getAllProducts('en')]);
+    const esHas = esProducts.some((item) => item.id === id);
+    const enHas = enProducts.some((item) => item.id === id);
+    return links(esHas ? `/es/productos/${id}/` : undefined, enHas ? `/en/products/${id}/` : undefined, path);
   }
 
   if (section === 'recetas' || section === 'recipes') {
     if (!id) return links(sections.recetas.es, sections.recetas.en, path);
-    const esPath = esRecipeIds.has(id) ? `/es/recetas/${id}/` : undefined;
-    const enPath = enRecipeIds.has(id) ? `/en/recipes/${id}/` : undefined;
-    return links(esPath, enPath, path);
+    const [esRecipes, enRecipes] = await Promise.all([getAllRecipes('es'), getAllRecipes('en')]);
+    const esHas = esRecipes.some((item) => item.slug === id);
+    const enHas = enRecipes.some((item) => item.slug === id);
+    return links(esHas ? `/es/recetas/${id}/` : undefined, enHas ? `/en/recipes/${id}/` : undefined, path);
   }
 
   if (section && !id && sections[section]) {

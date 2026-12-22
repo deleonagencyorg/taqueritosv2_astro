@@ -2,23 +2,8 @@
 import BlogListing from '../../../views/Blog/index.astro';
 import { type Locale } from '../../../i18n/i18n';
 
-export async function getStaticPaths() {
-  const locales = ['en', 'es'];
-  return locales.map((locale) => ({
-    params: { lang: locale },
-    props: { currentLang: locale as Locale }
-  }));
-}
-
-const { currentLang: langFromProps } = Astro.props;
-const currentLang = (Astro.params.lang || langFromProps || 'es') as Locale;
-let blogPosts: Array<{ id?: string; slug?: string; title?: string; summary?: string }> = [];
-try {
-  const newsModule = await import(`../../../locales/${currentLang}/news.json`);
-  blogPosts = newsModule.default?.items || newsModule.items || [];
-} catch {
-  blogPosts = [];
-}
+const { lang } = Astro.params;
+const currentLang: Locale = lang === 'en' ? 'en' : 'es';
 ---
 
-<BlogListing blogPosts={blogPosts} currentLang={currentLang} />
+<BlogListing currentLang={currentLang} />

@@ -23,14 +23,14 @@ const itemsToRender = galleryItems;
     <!-- Controles de navegación (Posición dinámica Desktop/Mobile) -->
     <div class="gallery-controls-container container mx-auto px-4">
       <div class="carousel-navigation-masonry">
-        <button class="swiper-button-prev gallery-btn" aria-label="Anterior">
+        <button type="button" class="swiper-button-prev gallery-btn" aria-label="Anterior">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M3.99976 11.9998H19.9997" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M8.99973 17C8.99973 17 3.99978 13.3176 3.99976 12C3.99975 10.6824 8.99976 7 8.99976 7" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
         </button>
         
-        <button class="swiper-button-next gallery-btn" aria-label="Siguiente">
+        <button type="button" class="swiper-button-next gallery-btn" aria-label="Siguiente">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M20.0002 11.9998H4.00026" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M15.0003 17C15.0003 17 20.0002 13.3176 20.0002 12C20.0003 10.6824 15.0002 7 15.0002 7" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -289,10 +289,10 @@ const itemsToRender = galleryItems;
 
       const shouldLoop = isMobile ? slideCount > 1 : slideCount > 4;
 
-      new Swiper(container, {
+      const swiper = new Swiper(container, {
         modules: [Navigation, Autoplay],
         loop: shouldLoop,
-        watchOverflow: true,
+        watchOverflow: !isMobile,
         speed: 600,
         spaceBetween: 20,
         observer: true,
@@ -310,6 +310,34 @@ const itemsToRender = galleryItems;
           1600: { slidesPerView: 4, spaceBetween: 22, allowTouchMove: slideCount > 4 },
         }
       });
+
+      const syncMobileButtons = () => {
+        if (window.innerWidth >= 768 || slideCount <= 1) return;
+        [nextEl, prevEl].forEach((btn) => {
+          if (!btn) return;
+          btn.removeAttribute('disabled');
+          btn.classList.remove('swiper-button-disabled', 'swiper-button-lock');
+        });
+      };
+
+      if (nextEl) {
+        nextEl.onclick = (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          swiper.slideNext();
+        };
+      }
+      if (prevEl) {
+        prevEl.onclick = (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          swiper.slidePrev();
+        };
+      }
+
+      syncMobileButtons();
+      swiper.on('resize', syncMobileButtons);
+      swiper.on('slideChange', syncMobileButtons);
     });
   }
 

@@ -1,46 +1,30 @@
 ---
 // src/pages/[lang]/productos/[productId].astro
-import { t, setLocale, type Locale } from '../../../i18n/i18n';
+import { setLocale, type Locale } from '../../../i18n/i18n';
+import { getProductBySlug } from '../../../services/api/products';
+import { productCopy } from '../../../config/productMeta';
 import MainLayout from '../../../layouts/MainLayout.astro';
 import ProductDetail from '../../../views/Products/Detail/index.astro';
-import { productCopy } from '../../../config/productMeta';
 
-export const prerender = true;
-
-export function getStaticPaths() {
-  // Obtener todos los idiomas y productos disponibles
-  const locales = ['es'];
-  const paths = [];
-
-  for (const locale of locales) {
-    // Obtener productos para este idioma
-    const products = t('items', { namespace: 'products', locale: locale as Locale }) || [];
-    console.log(`Encontrados ${products.length} productos para idioma ${locale}`);
-    
-    // Para cada producto, crear una ruta
-    for (const product of products) {
-      paths.push({
-        params: { lang: locale, productId: product.id },
-        props: { product, currentLang: locale }
-      });
-    }
-  }
-
-  console.log(`Generadas ${paths.length} rutas de productos en español`);
-  return paths;
-}
-
-const { product, currentLang } = Astro.props;
 const { lang, productId } = Astro.params;
 
-// Establecer el idioma para las traducciones
+if (!lang || !productId) {
+  return Astro.redirect('/es');
+}
+
 setLocale(lang as Locale);
+
+const product = await getProductBySlug(productId, lang);
+
+if (!product) {
+  return Astro.redirect(`/${lang}/404`);
+}
 
 // Usar los colores específicos del producto para el encabezado
 const specialBackgrounds = ['#FDE820', '#BEDE89'];
 const isSpecialBackground = specialBackgrounds.includes(product.background_color);
 
-const copy = productCopy(product?.id, currentLang);
+const copy = productCopy(product.id, lang as Locale);
 const headerColors = {
   backgroundColor: product.background_color,
   textColor: product.text_color,
@@ -48,27 +32,6 @@ const headerColors = {
 };
 ---
 
-<MainLayout title={copy?.title || product.name} description={copy?.description} headerColors={headerColors}>
-  <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify({
-      '@context': 'https://schema.org',
-      '@type': 'Product',
-      name: product.name,
-      description: product.nutrition?.description || copy?.description,
-      brand: { '@type': 'Brand', name: 'Taqueritos' },
-      manufacturer: { '@type': 'Organization', name: 'Snacks Yummies', url: 'https://www.snacksyummies.com/' },
-      image: product.image ? [product.image] : undefined,
-      url: `https://www.taqueritos.com/es/productos/${product.id}/`,
-      nutrition: product.nutrition ? {
-        '@type': 'NutritionInformation',
-        servingSize: product.nutrition.servingSize,
-        calories: product.nutrition.calories,
-        fatContent: product.nutrition.totalFat,
-        sodiumContent: product.nutrition.sodium,
-        carbohydrateContent: product.nutrition.totalCarbs,
-        proteinContent: product.nutrition.protein,
-      } : undefined,
-    })}></script>
-  </Fragment>
-  <ProductDetail currentLang={currentLang} productId={productId} />
+<MainLayout title={copy?.title || product.metaTitle || product.name} description={copy?.description || product.metaDescription || product.description} headerColors={headerColors}>
+  <ProductDetail currentLang={lang as Locale} productId={productId} />
 </MainLayout>

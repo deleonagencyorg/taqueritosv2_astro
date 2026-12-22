@@ -1,10 +1,8 @@
 import type { APIRoute } from 'astro';
-import esProducts from '../locales/es/products.json';
-import enProducts from '../locales/en/products.json';
+import { getAllProducts } from '../services/api/products';
+import { getAllRecipes } from '../services/api/recipes';
 
 const SITE = 'https://www.taqueritos.com';
-
-type IdRecord = { id?: string };
 
 const staticUrls = [
   '/es/',
@@ -27,32 +25,31 @@ const staticUrls = [
   '/es/jurados/',
 ];
 
-function idsFrom(items: IdRecord[] | undefined, prefix: string): string[] {
-  return (items || [])
-    .map((item) => item.id)
-    .filter((id): id is string => Boolean(id))
-    .map((id) => `${prefix}${id}/`);
-}
-
-function idsFromModules(modules: Record<string, { default?: IdRecord }>, prefix: string): string[] {
-  return Object.values(modules)
-    .map((mod) => mod.default?.id)
-    .filter((id): id is string => Boolean(id))
-    .map((id) => `${prefix}${id}/`);
+function normalizePath(path: string): string {
+  return path.endsWith('/') ? path : `${path}/`;
 }
 
 export const GET: APIRoute = async () => {
-  const esRecipeModules = import.meta.glob('../locales/es/recipes/*.json', { eager: true }) as Record<string, { default?: IdRecord }>;
-  const enRecipeModules = import.meta.glob('../locales/en/recipes/*.json', { eager: true }) as Record<string, { default?: IdRecord }>;
-  const challengeModules = import.meta.glob('../locales/es/challenges/*.json', { eager: true }) as Record<string, { default?: IdRecord }>;
+  const [productsEs, productsEn, recipesEs, recipesEn] = await Promise.all([
+    getAllProducts('es'),
+    getAllProducts('en'),
+    getAllRecipes('es'),
+    getAllRecipes('en'),
+  ]);
+
+  const challengesModules = import.meta.glob('../locales/es/challenges/*.json', { eager: true }) as Record<string, any>;
+  const challengeUrls = Object.values(challengesModules)
+    .map((mod: any) => mod.default)
+    .filter((challenge: any) => challenge && challenge.id)
+    .map((challenge: any) => `/es/retos-torneos/${challenge.id}/`);
 
   const urls = [...new Set([
     ...staticUrls,
-    ...idsFrom((esProducts as { items?: IdRecord[] }).items, '/es/productos/'),
-    ...idsFrom((enProducts as { items?: IdRecord[] }).items, '/en/products/'),
-    ...idsFromModules(esRecipeModules, '/es/recetas/'),
-    ...idsFromModules(enRecipeModules, '/en/recipes/'),
-    ...idsFromModules(challengeModules, '/es/retos-torneos/'),
+    ...productsEs.map((product) => normalizePath(`/es/productos/${product.id}`)),
+    ...productsEn.map((product) => normalizePath(`/en/products/${product.id}`)),
+    ...recipesEs.map((recipe) => normalizePath(`/es/recetas/${recipe.slug}`)),
+    ...recipesEn.map((recipe) => normalizePath(`/en/recipes/${recipe.slug}`)),
+    ...challengeUrls,
   ])];
 
   const body = `<?xml version="1.0" encoding="UTF-8"?>

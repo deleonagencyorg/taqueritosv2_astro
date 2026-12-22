@@ -1,4 +1,7 @@
 import { defineMiddleware } from 'astro:middleware';
+import { requestLocale } from './i18n/requestContext';
+import { getSiteTexts } from './services/api/site-texts';
+import { routesConfig, findRouteBySlug } from './config/routes';
 
 const sectionByAnySlug: Record<string, { es: string; en: string }> = {
   productos: { es: 'productos', en: 'products' },
@@ -23,7 +26,7 @@ const legacyRoots: Record<string, string> = {
   encontranos: '/es/contacto/',
 };
 
-export const onRequest = defineMiddleware(async ({ request, redirect }, next) => {
+const handleRequest = defineMiddleware(async ({ request, redirect }, next) => {
   try {
     const url = new URL(request.url);
     if (/\.[a-z0-9]+$/i.test(url.pathname)) return next();
@@ -88,6 +91,17 @@ export const onRequest = defineMiddleware(async ({ request, redirect }, next) =>
     return next();
   } catch (error) {
     console.error('[Middleware] Error processing request:', error);
-    return next();
+    throw error;
   }
+});
+
+export const onRequest = defineMiddleware((context, next) => {
+  const [firstSegment] = context.url.pathname.split('/').filter(Boolean);
+  const locale = firstSegment === 'en' ? 'en' : 'es';
+  const requestContext = { locale };
+  return requestLocale.run(requestContext, () => handleRequest(context, async () => {
+    if (firstSegment === 'api' || firstSegment?.includes('.')) return next();
+    requestContext.commonTexts = await getSiteTexts(locale);
+    return next();
+  }));
 });
