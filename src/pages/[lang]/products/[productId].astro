@@ -5,7 +5,6 @@ import { getProductBySlug } from '../../../services/api/products';
 import { productCopy } from '../../../config/productMeta';
 import MainLayout from '../../../layouts/MainLayout.astro';
 import ProductDetail from '../../../views/Products/Detail/index.astro';
-import { productCopy } from '../../../config/productMeta';
 
 const { lang, productId } = Astro.params;
 
@@ -31,7 +30,6 @@ const headerColors = {
   textColor: product.text_color,
   isSpecialBackground: isSpecialBackground
 };
-const copy = productCopy(product?.id, lang as string);
 ---
 
 <MainLayout title={copy?.title || product.metaTitle || product.name} description={copy?.description || product.metaDescription || product.description} headerColors={headerColors}>
